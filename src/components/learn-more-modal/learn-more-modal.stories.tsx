@@ -1,0 +1,10 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { LearnMoreModal } from "./learn-more-modal";
+import { Button } from "@/components/button";
+const meta = { title: "Overlays/Learn More Modal", component: LearnMoreModal, args: { defaultOpen: true }, parameters: { layout: "fullscreen", design: { type: "figma", url: "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=42-574" } }, decorators: [(S) => <div style={{ minHeight: 720 }}><S /></div>] } satisfies Meta<typeof LearnMoreModal>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Step1: Story = { args: { defaultStep: 1 } };
+export const Step2: Story = { args: { defaultStep: 2 } };
+export const Step3: Story = { args: { defaultStep: 3 } };
+export const WithTrigger: Story = { args: { defaultOpen: false, trigger: <Button variant="secondary" label="Learn more" /> } };

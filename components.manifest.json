@@ -513,6 +513,39 @@
       }
     },
     {
+      "name": "ChatHeader",
+      "import": "import { ChatHeader } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "29:89",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=29-89"
+      },
+      "storybook": "Chat/Chat Header",
+      "summary": "Centered chat title with a Notice Bar. Swap the Notice Bar variant for Shared or Private.",
+      "variants": [],
+      "do": [
+        "Use once at the top of each chat thread"
+      ],
+      "dont": [
+        "Remove the Notice Bar; privacy context is required"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-8",
+        "Width: 728"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`."
+        },
+        "notice": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "The privacy notice under the title. Pass a NoticeBar; defaults to a shared notice."
+        }
+      }
+    },
+    {
       "name": "ChatMessage",
       "import": "import { ChatMessage } from \"@criteria/ui\";",
       "figma": {
@@ -724,6 +757,45 @@
           "type": "boolean",
           "required": false,
           "description": "Figma `State=Selected`: shows a Border/action outline while its details are open. Hover is a browser state."
+        }
+      }
+    },
+    {
+      "name": "GoalsTrackingCard",
+      "import": "import { GoalsTrackingCard } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:568",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-568"
+      },
+      "storybook": "Cards/Goals Tracking Card",
+      "summary": "Career path header with three Goal Tiles, 4 columns each.",
+      "variants": [],
+      "do": [
+        "Keep exactly three tiles"
+      ],
+      "dont": [
+        "Mix other card types into the row"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-16",
+        "Padding: spacing-24",
+        "Radius: radius-16",
+        "Fill: Surface/page, Stroke: Border/subtle"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false
+        },
+        "meta": {
+          "type": "string",
+          "required": false,
+          "description": "Career path shown on the right, e.g. \"Product Designer → Senior Product Designer\"."
+        },
+        "goals": {
+          "type": "GoalTileProps[]",
+          "required": false,
+          "description": "The goals, each a Goal Tile."
         }
       }
     },
@@ -1022,6 +1094,108 @@
           "type": "{ icon: string; label: string; }[]",
           "required": false,
           "description": "Up to three Icon Label Items."
+        }
+      }
+    },
+    {
+      "name": "LearnMoreModal",
+      "import": "import { LearnMoreModal } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "42:574",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=42-574"
+      },
+      "storybook": "Overlays/Learn More Modal",
+      "summary": "Three-step marketing carousel opened from Promo Banner Learn more. 1200 wide = grid container.",
+      "variants": [
+        {
+          "figma": "Step=1 / 2 / 3",
+          "use": "Content and Page Dots advance; Back appears after step 1."
+        }
+      ],
+      "do": [
+        "Place over Overlay",
+        "Let close and Esc dismiss the modal"
+      ],
+      "dont": [
+        "Add more than three steps"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-24",
+        "Padding: spacing-24",
+        "Radius: radius-16",
+        "Fill: Surface/page"
+      ],
+      "props": {
+        "open": {
+          "type": "boolean",
+          "required": false
+        },
+        "defaultOpen": {
+          "type": "boolean",
+          "required": false
+        },
+        "onOpenChange": {
+          "type": "((open: boolean) => void)",
+          "required": false
+        },
+        "step": {
+          "type": "number",
+          "required": false,
+          "description": "Figma `Step` (1-based, controlled)."
+        },
+        "defaultStep": {
+          "type": "number",
+          "required": false
+        },
+        "onStepChange": {
+          "type": "((step: number) => void)",
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "required": false
+        },
+        "steps": {
+          "type": "LearnMoreStep[]",
+          "required": false
+        },
+        "illustration": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Picture shown left of the text; a 384×320 placeholder when omitted."
+        },
+        "previewLabel": {
+          "type": "string",
+          "required": false
+        },
+        "onPreview": {
+          "type": "(() => void)",
+          "required": false
+        },
+        "contactLabel": {
+          "type": "string",
+          "required": false
+        },
+        "onContact": {
+          "type": "(() => void)",
+          "required": false
+        },
+        "startLabel": {
+          "type": "string",
+          "required": false
+        },
+        "onStart": {
+          "type": "(() => void)",
+          "required": false
+        },
+        "trigger": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Element that opens the modal, e.g. a \"Learn more\" Button."
+        },
+        "className": {
+          "type": "string",
+          "required": false
         }
       }
     },
@@ -1999,6 +2173,66 @@
       }
     },
     {
+      "name": "ScoreAdjustCard",
+      "import": "import { ScoreAdjustCard } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "72:808",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=72-808"
+      },
+      "storybook": "Check-In/Score Adjust Card",
+      "summary": "Lets someone change Bo's suggested check-in scores before saving. Contains Score Scale instances, a note, and Save / Cancel actions.",
+      "variants": [],
+      "do": [
+        "Pre-select Bo's suggested value in each Score Scale",
+        "Return to Score Summary Card on Save or Cancel"
+      ],
+      "dont": [
+        "Save automatically on every change"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-16",
+        "Padding: spacing-24",
+        "Radius: radius-16",
+        "Fill: Surface/page, Stroke: Border/subtle"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false
+        },
+        "meta": {
+          "type": "string",
+          "required": false
+        },
+        "scales": {
+          "type": "ScoreScaleProps[]",
+          "required": false,
+          "description": "One Score Scale per adjustable score (Mood, Progress)."
+        },
+        "note": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Note`: what can't be changed here and where to explain."
+        },
+        "saveLabel": {
+          "type": "string",
+          "required": false
+        },
+        "cancelLabel": {
+          "type": "string",
+          "required": false
+        },
+        "onSave": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
+        },
+        "onCancel": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
+        }
+      }
+    },
+    {
       "name": "ScoreScale",
       "import": "import { ScoreScale } from \"@criteria/ui\";",
       "figma": {
@@ -2052,6 +2286,87 @@
         },
         "onValueChange": {
           "type": "((value: number) => void)",
+          "required": false
+        }
+      }
+    },
+    {
+      "name": "ScoreSummaryCard",
+      "import": "import { ScoreSummaryCard } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "72:729",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=72-729"
+      },
+      "storybook": "Check-In/Score Summary Card",
+      "summary": "End-of-check-in card where Bo shows suggested scores (mood, progress, support needed), explains why, and asks the person to confirm.",
+      "variants": [
+        {
+          "figma": "State=Review",
+          "use": "Shows Looks right (Primary) and Adjust scores (Secondary)."
+        },
+        {
+          "figma": "State=Confirmed",
+          "use": "Replaces actions with the confirmed note."
+        }
+      ],
+      "do": [
+        "Explain every score in plain language",
+        "Route Adjust scores to Score Adjust Card"
+      ],
+      "dont": [
+        "Show scores without the Why text",
+        "Mark Confirmed before the person confirms"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-16",
+        "Padding: spacing-24",
+        "Radius: radius-16",
+        "Fill: Surface/page, Stroke: Border/subtle, Stroke/stroke-thin"
+      ],
+      "props": {
+        "state": {
+          "type": "\"review\" | \"confirmed\"",
+          "required": false,
+          "description": "Figma `State`: review shows the two actions; confirmed shows the Completed label and note."
+        },
+        "title": {
+          "type": "string",
+          "required": false
+        },
+        "meta": {
+          "type": "string",
+          "required": false,
+          "description": "Week shown on the right of the header."
+        },
+        "scores": {
+          "type": "MetricTileProps[]",
+          "required": false,
+          "description": "The three scores (Mood, Progress, Support needed)."
+        },
+        "why": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Why`: why Bo suggested these scores."
+        },
+        "confirmedNote": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Confirmed note`."
+        },
+        "confirmLabel": {
+          "type": "string",
+          "required": false
+        },
+        "adjustLabel": {
+          "type": "string",
+          "required": false
+        },
+        "onConfirm": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
+        },
+        "onAdjust": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
           "required": false
         }
       }
@@ -2331,6 +2646,106 @@
           "type": "MouseEventHandler<HTMLButtonElement>",
           "required": false,
           "description": "Opens the picker modal."
+        }
+      }
+    },
+    {
+      "name": "SetupAccordion",
+      "import": "import { SetupAccordion } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "32:187",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=32-187"
+      },
+      "storybook": "Setup/Setup Accordion",
+      "summary": "Expandable setup step, 8 grid columns (792). Collapsed shows chevron, Icon Box, title/subtitle and Step Status. Expanded adds description, Info Panel and actions.",
+      "variants": [
+        {
+          "figma": "Open=Collapsed",
+          "use": "Trigger row only."
+        },
+        {
+          "figma": "Open=Expanded",
+          "use": "Adds description, Info Panel and actions."
+        },
+        {
+          "figma": "Progress=Incomplete / Complete",
+          "use": "Drives the nested Step Status."
+        }
+      ],
+      "do": [
+        "Swap the Icon Box tone per step",
+        "Expand one step at a time"
+      ],
+      "dont": [
+        "Mark Complete until the step is saved"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-16",
+        "Padding: spacing-24",
+        "Radius: radius-16",
+        "Fill: Surface/page, Stroke: Border/subtle, Stroke/stroke-thin"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`."
+        },
+        "subtitle": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Subtitle`, e.g. \"32 employees\"."
+        },
+        "open": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Open` (controlled)."
+        },
+        "defaultOpen": {
+          "type": "boolean",
+          "required": false
+        },
+        "onOpenChange": {
+          "type": "((open: boolean) => void)",
+          "required": false
+        },
+        "progress": {
+          "type": "\"incomplete\" | \"complete\"",
+          "required": false,
+          "description": "Figma `Progress`."
+        },
+        "status": {
+          "type": "Omit<StepStatusProps, \"type\">",
+          "required": false,
+          "description": "Optional overrides for the Step Status text."
+        },
+        "icon": {
+          "type": "string",
+          "required": false
+        },
+        "description": {
+          "type": "string",
+          "required": false
+        },
+        "info": {
+          "type": "InfoPanelProps",
+          "required": false
+        },
+        "previewLabel": {
+          "type": "string",
+          "required": false
+        },
+        "editLabel": {
+          "type": "string",
+          "required": false
+        },
+        "onPreview": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
+        },
+        "onEdit": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
         }
       }
     },

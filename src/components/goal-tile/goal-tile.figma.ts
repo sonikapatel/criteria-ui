@@ -13,5 +13,5 @@ export default {
   example: figma.code`<GoalTile goal="${goal}" date="${date}" status="${status}"${selected ? " selected" : ""} onClick={() => {}} />`,
   imports: ['import { GoalTile } from "@criteria/ui"'],
   id: "goal-tile",
-  metadata: { nestable: true },
+  metadata: { nestable: true, props: { goal, date, status } },
 };
