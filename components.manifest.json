@@ -1,0 +1,649 @@
+{
+  "package": "@criteria/ui",
+  "version": "0.1.0",
+  "styles": "@criteria/ui/styles.css",
+  "darkMode": "class=\"dark\" on <html>",
+  "components": [
+    {
+      "name": "Badge",
+      "import": "import { Badge } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "26:485",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=26-485"
+      },
+      "storybook": "Foundations/Badge",
+      "summary": "Pill status label for context such as \"Shared with Sam\", \"Review before sending\" or \"Private\". Tone maps to Check-Ins semantic surfaces.",
+      "variants": [
+        {
+          "figma": "Tone=Info",
+          "use": "Fill: Surface/info, text: Text/info. Default for sharing context."
+        },
+        {
+          "figma": "Tone=Neutral",
+          "use": "Fill: Surface/neutral, text: Text/neutral. Private or inactive context."
+        },
+        {
+          "figma": "Tone=Success",
+          "use": "Fill: Surface/success, text: Text/success. Completed or sent."
+        },
+        {
+          "figma": "Tone=Warning",
+          "use": "Fill: Surface/warning, text: Text/warning. Needs review."
+        },
+        {
+          "figma": "Tone=Error",
+          "use": "Fill: Surface/error, text: Text/error. Failed or blocked."
+        },
+        {
+          "figma": "Size=sm / md",
+          "use": "sm inside cards and chat; md for page-level status."
+        }
+      ],
+      "do": [
+        "Keep labels to 1–4 words",
+        "Pick the tone by meaning, not by color preference",
+        "Use in Notice Bar, Summary Card and Thread Divider"
+      ],
+      "dont": [
+        "Make badges clickable; use Button or Tag instead",
+        "Stack more than two badges together",
+        "Use for counts; use Tag for counts"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-4",
+        "Padding: spacing-4 (vertical) × spacing-8 (horizontal)",
+        "Radius: radius-full",
+        "Fill: Surface/{tone}, Text: Text/{tone}"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Label`. 1–4 words."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false
+        },
+        "tone": {
+          "type": "\"info\" | \"neutral\" | \"success\" | \"warning\" | \"error\" | null",
+          "required": false,
+          "description": "Figma `Tone`. Pick by meaning, not color."
+        },
+        "size": {
+          "type": "\"sm\" | \"md\" | null",
+          "required": false,
+          "description": "Figma `Size`."
+        }
+      }
+    },
+    {
+      "name": "Button",
+      "import": "import { Button } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "26:407",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=26-407"
+      },
+      "storybook": "Actions/Button",
+      "summary": "Primary action control. Use for submitting, confirming and navigating to the next step. Rounded shape is for app chrome; Pill shape is for chat surfaces.",
+      "variants": [
+        {
+          "figma": "Variant=Primary",
+          "use": "Main call to action. Fill: Surface/action, label: Text/on-action. Hover → Surface/action-hover, Pressed → Surface/info-strong-hover."
+        },
+        {
+          "figma": "Variant=Secondary",
+          "use": "Outlined alternative action (Edit, Keep private). Fill: Surface/page, stroke: Border/secondary, label: Text/action. Hover → Surface/action-hover-light + Border/action."
+        },
+        {
+          "figma": "Variant=Ghost",
+          "use": "Low-emphasis action with no fill or stroke. Label: Text/action. Hover → Surface/action-hover-light."
+        },
+        {
+          "figma": "Size=sm / md",
+          "use": "sm for dense UI and chat; md for page and form actions."
+        },
+        {
+          "figma": "State=Default / Hover / Pressed / Focus / Disabled",
+          "use": "Focus adds a Border/focus ring. Disabled uses Surface/disabled (Primary) or Border/disabled (Secondary) with Text/disabled."
+        },
+        {
+          "figma": "Shape=Rounded / Pill",
+          "use": "Rounded: Radius/radius-12. Pill: Radius/radius-full."
+        }
+      ],
+      "do": [
+        "Use one Primary button per view or card",
+        "Write labels as short verbs (Send, Continue, Save)",
+        "Use Pill shape inside chat, Rounded everywhere else",
+        "Use the Disabled state until a form or step is valid"
+      ],
+      "dont": [
+        "Place two Primary buttons side by side",
+        "Detach to change colors; switch Variant instead",
+        "Use Ghost for destructive or primary actions",
+        "Mix Pill and Rounded shapes in the same action group"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-4",
+        "Padding: spacing-8 (vertical) × spacing-12 (horizontal)",
+        "Radius: radius-12 (Rounded), radius-full (Pill)",
+        "Primary fill: Surface/action, label: Text/on-action",
+        "Secondary stroke: Border/secondary, Stroke/stroke-thin",
+        "Focus ring: Border/focus"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Label`. Button text. `children` takes precedence if both are given."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false
+        },
+        "showLeadingIcon": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show leading icon`. Defaults to true when `leadingIcon` is set."
+        },
+        "leadingIcon": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Leading icon` (instance swap → Font Awesome icon name)."
+        },
+        "showTrailingIcon": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show trailing icon`. Defaults to true when `trailingIcon` is set."
+        },
+        "trailingIcon": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Trailing icon` (instance swap → Font Awesome icon name)."
+        },
+        "asChild": {
+          "type": "boolean",
+          "required": false,
+          "description": "Render as the child element (e.g. a link) while keeping Button styles."
+        },
+        "size": {
+          "type": "\"sm\" | \"md\" | null",
+          "required": false,
+          "description": "Figma `Size`."
+        },
+        "variant": {
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | null",
+          "required": false,
+          "description": "Figma `Variant`."
+        },
+        "shape": {
+          "type": "\"rounded\" | \"pill\" | null",
+          "required": false,
+          "description": "Figma `Shape`. Rounded for app chrome, Pill for chat."
+        }
+      }
+    },
+    {
+      "name": "Divider",
+      "import": "import { Divider } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:773",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-773"
+      },
+      "storybook": "Layout/Divider",
+      "summary": "1px horizontal rule.",
+      "variants": [],
+      "do": [
+        "Use to separate groups within a card or list"
+      ],
+      "dont": [
+        "Use as a border around content"
+      ],
+      "tokens": [
+        "Height: 1px",
+        "Fill: Border/subtle"
+      ],
+      "props": {}
+    },
+    {
+      "name": "Icon",
+      "import": "import { Icon } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "25:63",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=25-63"
+      },
+      "storybook": "Foundations/Icon",
+      "summary": "Icon glyph from Font Awesome 6 Free Solid. Set the Glyph text to the icon name. Used inside Buttons, Icon Buttons, Nav Items and cards for visual cues.",
+      "variants": [
+        {
+          "figma": "Size=12",
+          "use": "Inline micro icon for dense meta text."
+        },
+        {
+          "figma": "Size=16",
+          "use": "Default for buttons, nav items, inputs and table rows."
+        },
+        {
+          "figma": "Size=20",
+          "use": "Icon Box, Icon Label Item and card headers."
+        },
+        {
+          "figma": "Size=24",
+          "use": "Avatars, illustrations and empty-state slots."
+        },
+        {
+          "figma": "Size=32",
+          "use": "Large feature or empty-state moments."
+        }
+      ],
+      "do": [
+        "Override the glyph fill only with Icon/* tokens (secondary, action, on-action, on-inverse)",
+        "Match icon size to the host component (16 in sm/md buttons)",
+        "Pair icon-only usage with an accessible label in code"
+      ],
+      "dont": [
+        "Use raw hex colors on the glyph",
+        "Scale the icon frame instead of choosing a Size variant",
+        "Mix icon families inside one component"
+      ],
+      "tokens": [
+        "Fill: Icon/primary (default)",
+        "Sizes: 12 / 16 / 20 / 24 / 32px square",
+        "Layout: Horizontal, spacing-0, no padding"
+      ],
+      "props": {
+        "icon": {
+          "type": "string | IconDefinition",
+          "required": true,
+          "description": "Figma `Glyph`. Font Awesome Free Solid icon name, exactly as typed in Figma."
+        },
+        "size": {
+          "type": "12 | 16 | 20 | 24 | 32",
+          "required": false,
+          "description": "Figma `Size`. Square size in px."
+        },
+        "color": {
+          "type": "\"success\" | \"warning\" | \"error\" | \"disabled\" | \"primary\" | \"secondary\" | \"inherit\" | \"tertiary\" | \"action\" | \"on-action\" | \"on-inverse\" | \"on-inverse-subtle\"",
+          "required": false,
+          "description": "Icon/* color token. Default `primary` (as in Figma); use `inherit` inside components that set the color."
+        },
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Accessible label. Leave empty for decorative icons (hidden from screen readers)."
+        }
+      }
+    },
+    {
+      "name": "IconBox",
+      "import": "import { IconBox } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "31:59",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=31-59"
+      },
+      "storybook": "Foundations/Icon Box",
+      "summary": "40px tinted icon container for setup steps and panels.",
+      "variants": [
+        {
+          "figma": "Tone=Info",
+          "use": "Fill: Surface/info."
+        },
+        {
+          "figma": "Tone=Success",
+          "use": "Fill: Surface/success."
+        },
+        {
+          "figma": "Tone=Error",
+          "use": "Fill: Surface/error."
+        },
+        {
+          "figma": "Tone=Warning",
+          "use": "Fill: Surface/warning."
+        }
+      ],
+      "do": [
+        "Use a distinct tone per setup step for scanability"
+      ],
+      "dont": [
+        "Make it clickable; it is decorative"
+      ],
+      "tokens": [
+        "Size: 40 × 40",
+        "Padding: spacing-10",
+        "Radius: radius-8",
+        "Fill: Surface/{tone}"
+      ],
+      "props": {
+        "icon": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Icon` (instance swap → Font Awesome icon name)."
+        },
+        "tone": {
+          "type": "\"info\" | \"success\" | \"warning\" | \"error\"",
+          "required": false,
+          "description": "Figma `Tone`."
+        }
+      }
+    },
+    {
+      "name": "IconButton",
+      "import": "import { IconButton } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "26:463",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=26-463"
+      },
+      "storybook": "Actions/Icon Button",
+      "summary": "Circular icon-only action, such as chat Send, close or collapse. sm = 32px with a 16px glyph, md = 36px with a 20px glyph.",
+      "variants": [
+        {
+          "figma": "Variant=Primary",
+          "use": "Fill: Surface/action, icon: Icon/on-action. Hover → Surface/action-hover."
+        },
+        {
+          "figma": "Variant=Secondary",
+          "use": "Fill: Surface/page, stroke: Border/secondary, icon: Icon/secondary. Hover → Surface/action-hover-light + Border/action."
+        },
+        {
+          "figma": "Variant=Ghost",
+          "use": "No fill, icon: Icon/secondary. Hover → Surface/action-hover-light, icon: Icon/action."
+        },
+        {
+          "figma": "Size=sm / md",
+          "use": "32px or 36px circle."
+        },
+        {
+          "figma": "State=Default / Hover / Disabled",
+          "use": "Disabled uses Surface/disabled (Primary) or Border/disabled, with Icon/disabled."
+        }
+      ],
+      "do": [
+        "Give every instance an accessible name (aria-label) in code",
+        "Use Ghost for close, menu and pagination arrows",
+        "Use Primary for the chat Send action"
+      ],
+      "dont": [
+        "Use for actions whose icon is not universally understood",
+        "Add a text label; use Button with a leading icon instead",
+        "Resize the circle manually"
+      ],
+      "tokens": [
+        "Padding: spacing-8 (all sides)",
+        "Radius: radius-full",
+        "Primary fill: Surface/action, icon: Icon/on-action",
+        "Secondary stroke: Border/secondary"
+      ],
+      "props": {
+        "icon": {
+          "type": "string",
+          "required": true,
+          "description": "Figma `Icon` (instance swap → Font Awesome icon name)."
+        },
+        "label": {
+          "type": "string",
+          "required": true,
+          "description": "Accessible name, required because there is no visible text (e.g. \"Send\", \"Close\")."
+        },
+        "size": {
+          "type": "\"sm\" | \"md\" | null",
+          "required": false,
+          "description": "Figma `Size`. In Figma both sizes are currently 32px with a 16px glyph."
+        },
+        "variant": {
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | null",
+          "required": false,
+          "description": "Figma `Variant`."
+        }
+      }
+    },
+    {
+      "name": "Overlay",
+      "import": "import { Overlay } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:772",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-772"
+      },
+      "storybook": "Layout/Overlay",
+      "summary": "Modal scrim (Surface/inverse at 50%). Stretch to the screen.",
+      "variants": [],
+      "do": [
+        "Place directly behind modals"
+      ],
+      "dont": [
+        "Change the opacity per screen"
+      ],
+      "tokens": [
+        "Fill: Surface/inverse, 50%",
+        "Size: 1728 × 1117"
+      ],
+      "props": {}
+    },
+    {
+      "name": "StatusLabel",
+      "import": "import { StatusLabel } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "30:66",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=30-66"
+      },
+      "storybook": "Foundations/Status Label",
+      "summary": "Colored dot plus label for goal and person status. Label text follows the Status variant; hide it for a dot-only indicator.",
+      "variants": [
+        {
+          "figma": "Status=On track",
+          "use": "Progressing as planned (success color)."
+        },
+        {
+          "figma": "Status=Completed",
+          "use": "Goal is done."
+        },
+        {
+          "figma": "Status=At risk",
+          "use": "Trending behind but still recoverable."
+        },
+        {
+          "figma": "Status=Off track",
+          "use": "Already behind; needs intervention."
+        },
+        {
+          "figma": "Status=In progress",
+          "use": "Work has started, no risk signal yet."
+        },
+        {
+          "figma": "Status=Not started",
+          "use": "No progress yet."
+        }
+      ],
+      "do": [
+        "Use At risk early so it can be recovered; escalate to Off track once behind",
+        "Keep the label visible unless space is very tight"
+      ],
+      "dont": [
+        "Rely on the dot alone without a tooltip or nearby text",
+        "Rename statuses per screen"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-8",
+        "Dot: Icon/{status}, Label: Text/{status}"
+      ],
+      "props": {
+        "status": {
+          "type": "Status",
+          "required": false,
+          "description": "Figma `Status`."
+        },
+        "showLabel": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show label`. When false only the dot shows; the text stays available to screen readers and as a tooltip."
+        }
+      }
+    },
+    {
+      "name": "Tab",
+      "import": "import { Tab } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "28:179",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=28-179"
+      },
+      "storybook": "Navigation/Tab",
+      "summary": "A single segment of a Tab Bar or Score Scale. Active uses a raised surface with Elevation/shadow-1.",
+      "variants": [
+        {
+          "figma": "State=Default",
+          "use": "No fill. Label: Text/secondary."
+        },
+        {
+          "figma": "State=Hover",
+          "use": "Fill: Surface/secondary."
+        },
+        {
+          "figma": "State=Active",
+          "use": "Fill: Surface/raised + Elevation/shadow-1. Label: Text/primary."
+        }
+      ],
+      "do": [
+        "Use inside Tab Bar or Score Scale only",
+        "Keep labels short and parallel"
+      ],
+      "dont": [
+        "Use as a standalone button",
+        "Have more than one Active tab in a group"
+      ],
+      "tokens": [
+        "Padding: spacing-8 × spacing-16",
+        "Radius: radius-4",
+        "Active: Surface/raised, Elevation/shadow-1"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Label`."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false
+        },
+        "active": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `State=Active`. Hover is a browser state."
+        }
+      }
+    },
+    {
+      "name": "TabBar",
+      "import": "import { TabBar } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "28:180",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=28-180"
+      },
+      "storybook": "Navigation/Tab Bar",
+      "summary": "Segmented tab bar on a Surface/primary track. Add or remove Tab instances and set one to Active. Used in Section Header and Chart Card to switch views.",
+      "variants": [],
+      "do": [
+        "Use 2–5 tabs",
+        "Switch views of the same content (Week / Month)"
+      ],
+      "dont": [
+        "Use for page-level navigation",
+        "Leave no tab Active"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-8",
+        "Padding: spacing-8",
+        "Radius: radius-8",
+        "Fill: Surface/primary"
+      ],
+      "props": {
+        "items": {
+          "type": "TabBarItem[]",
+          "required": true,
+          "description": "The tabs (Figma: Tab instances inside the bar). 2–5 items."
+        },
+        "value": {
+          "type": "string",
+          "required": false,
+          "description": "Selected tab value (controlled)."
+        },
+        "defaultValue": {
+          "type": "string",
+          "required": false,
+          "description": "Initially selected value (uncontrolled). Defaults to the first item."
+        },
+        "onValueChange": {
+          "type": "((value: string) => void)",
+          "required": false
+        },
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for the tab list, e.g. \"Time range\"."
+        }
+      }
+    },
+    {
+      "name": "Tag",
+      "import": "import { Tag } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "26:498",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=26-498"
+      },
+      "storybook": "Foundations/Tag",
+      "summary": "Squared count or owner tag, such as \"23 check-ins\" or \"S/O Aiyu Chen\". Used in section headers, selection panels and project cards.",
+      "variants": [
+        {
+          "figma": "Tone=Info",
+          "use": "Fill: Surface/info-hover."
+        },
+        {
+          "figma": "Tone=Warning",
+          "use": "Fill: Surface/warning-hover."
+        },
+        {
+          "figma": "Tone=Success",
+          "use": "Fill: Surface/success-hover."
+        },
+        {
+          "figma": "Tone=Neutral",
+          "use": "Fill: Surface/neutral-hover. Default in Selection Panel and Project Card."
+        },
+        {
+          "figma": "Tone=Error",
+          "use": "Fill: Surface/error-hover."
+        }
+      ],
+      "do": [
+        "Use for counts, owners and selected items",
+        "Use Neutral when the tag carries no status meaning"
+      ],
+      "dont": [
+        "Use for status; use Badge or Status Label",
+        "Round the corners to a pill; that is Badge"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-4",
+        "Padding: spacing-4 × spacing-8",
+        "Radius: radius-4",
+        "Fill: Surface/{tone}-hover, Text: Text/primary"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Label`."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false
+        },
+        "tone": {
+          "type": "\"info\" | \"neutral\" | \"success\" | \"warning\" | \"error\" | null",
+          "required": false,
+          "description": "Figma `Tone`. Use Neutral when the tag carries no status meaning."
+        }
+      }
+    }
+  ]
+}

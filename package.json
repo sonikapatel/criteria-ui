@@ -30,7 +30,7 @@
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
     "manifest": "node scripts/build-manifest.mjs",
-    "build": "npm run tokens && npm run index && vite build && tsc -p tsconfig.build.json",
+    "build": "npm run tokens && npm run index && vite build && tsc -p tsconfig.build.json && node scripts/fix-type-paths.mjs && npm run manifest",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
