@@ -1,16 +1,103 @@
 import * as React from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { fas } from "@fortawesome/free-solid-svg-icons";
+import {
+  faPlus,
+  faArrowRight,
+  faArrowUp,
+  faTableCellsLarge,
+  faAnglesLeft,
+  faChartSimple,
+  faFolder,
+  faUsers,
+  faComment,
+  faGear,
+  faChartLine,
+  faBuilding,
+  faUser,
+  faClipboardList,
+  faCheck,
+  faRoute,
+  faMagnifyingGlass,
+  faComments,
+  faChevronDown,
+  faChevronUp,
+  faRocket,
+  faLink,
+  faQuoteLeft,
+  faRobot,
+  faSnowflake,
+  faEllipsis,
+  faImage,
+  faXmark,
+  faChevronRight,
+  faChevronLeft,
+  faCirclePlus,
+  faUserCheck,
+  faSitemap,
+  faCircleCheck,
+  faPaperPlane,
+  faPen,
+} from "@fortawesome/free-solid-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { cn } from "@/lib/utils";
 
-const byName = new Map<string, IconDefinition>();
-for (const def of Object.values(fas) as IconDefinition[]) {
-  byName.set(def.iconName, def);
-  for (const alias of def.icon[2] ?? []) if (typeof alias === "string") byName.set(alias, def);
-}
+/**
+ * Built-in icons: every glyph used in the Figma file (plus a few common ones).
+ * Importing them one by one keeps app bundles small. Apps add others with `registerIcons`.
+ */
+const builtIn: IconDefinition[] = [
+  faPlus,
+  faArrowRight,
+  faArrowUp,
+  faTableCellsLarge,
+  faAnglesLeft,
+  faChartSimple,
+  faFolder,
+  faUsers,
+  faComment,
+  faGear,
+  faChartLine,
+  faBuilding,
+  faUser,
+  faClipboardList,
+  faCheck,
+  faRoute,
+  faMagnifyingGlass,
+  faComments,
+  faChevronDown,
+  faChevronUp,
+  faRocket,
+  faLink,
+  faQuoteLeft,
+  faRobot,
+  faSnowflake,
+  faEllipsis,
+  faImage,
+  faXmark,
+  faChevronRight,
+  faChevronLeft,
+  faCirclePlus,
+  faUserCheck,
+  faSitemap,
+  faCircleCheck,
+  faPaperPlane,
+  faPen,
+];
 
-/** Any Font Awesome 6/7 Free Solid icon name, e.g. "circle-check", "paper-plane". */
+const byName = new Map<string, IconDefinition>();
+/**
+ * Make more Font Awesome Free Solid icons available by name, once at app start:
+ * `import { faTrash } from "@fortawesome/free-solid-svg-icons"; registerIcons(faTrash);`
+ */
+export function registerIcons(...defs: IconDefinition[]) {
+  for (const def of defs) {
+    byName.set(def.iconName, def);
+    for (const alias of def.icon[2] ?? []) if (typeof alias === "string") byName.set(alias, def);
+  }
+}
+registerIcons(...builtIn);
+
+/** A Font Awesome Free Solid icon name as typed in Figma, e.g. "circle-check". Built in: every icon used in Figma; others via `registerIcons`. */
 export type IconName = string;
 
 const colorClass = {
@@ -49,7 +136,7 @@ export interface IconProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, "
  */
 export function Icon({ icon, size = 16, color = "primary", label, className, ...props }: IconProps) {
   const def = typeof icon === "string" ? byName.get(icon) : icon;
-  if (!def && import.meta.env.DEV) console.warn(`[check-ins-ui] Unknown icon "${String(icon)}"`);
+  if (!def && import.meta.env.DEV) console.warn(`[@criteria/ui] Icon "${String(icon)}" is not registered. Call registerIcons(fa…) once at app start, or pass the icon definition.`);
   return (
     <span
       role={label ? "img" : undefined}
@@ -65,5 +152,5 @@ export function Icon({ icon, size = 16, color = "primary", label, className, ...
   );
 }
 
-/** True if `name` is a known Font Awesome Free Solid icon. */
+/** True if `name` is registered (built in or added with `registerIcons`). */
 export const isIconName = (name: string) => byName.has(name);

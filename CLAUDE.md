@@ -37,7 +37,7 @@ Outside these, work in long stretches and commit often. Never handle the owner's
    - Variant values become lowercase-kebab: `On track` → `"on-track"`.
    - Hover, Pressed and Focus are real browser states, not props. Figma `State=Disabled` → `disabled`.
    - Numbered Figma properties (`Column 1–4`, `X label 1–4`, `Show tag 3`) become arrays (`columns`, `xLabels`, `tags`).
-5. **Icons:** `<Icon icon="circle-check" size={16} />`, using Font Awesome 6 Free Solid names exactly as typed in Figma's `Glyph` property.
+5. **Icons:** `<Icon icon="circle-check" size={16} />`, using Font Awesome Free Solid names exactly as typed in Figma's `Glyph` property. Every icon used in Figma is built in; for any other, call `registerIcons(faName)` once at app start (import `faName` from `@fortawesome/free-solid-svg-icons`).
 6. **Read each component's JSDoc** (it is the Figma description). Its *Usage guidelines* list the do's and don'ts.
 
 ## Where things are
