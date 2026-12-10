@@ -185,6 +185,61 @@
       }
     },
     {
+      "name": "ChartTooltip",
+      "import": "import { ChartTooltip } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "30:115",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=30-115"
+      },
+      "storybook": "Charts/Chart Tooltip",
+      "summary": "Hover or selection tooltip for charts (e.g. Energy Levels). Raised surface with Elevation/shadow-3.",
+      "variants": [],
+      "do": [
+        "Anchor to the highlighted data point",
+        "Keep body to 2–3 lines"
+      ],
+      "dont": [
+        "Use as a general popover or modal"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-4",
+        "Padding: spacing-16",
+        "Radius: radius-8",
+        "Fill: Surface/raised, Effect: Elevation/shadow-3"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`, e.g. \"Week of 11/10\"."
+        },
+        "subtitle": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Subtitle`, e.g. \"Dip in Sentiment\"."
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Body`. Keep to 2–3 lines."
+        },
+        "showAction": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show action`. Defaults to true when `actionLabel` is set."
+        },
+        "actionLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Label of the Secondary sm Button."
+        },
+        "onAction": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
+        }
+      }
+    },
+    {
       "name": "Divider",
       "import": "import { Divider } from \"@criteria/ui\";",
       "figma": {
@@ -398,6 +453,153 @@
       }
     },
     {
+      "name": "MetricTile",
+      "import": "import { MetricTile } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "30:113",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=30-113"
+      },
+      "storybook": "Cards/Metric Tile",
+      "summary": "Team KPI tile, 3 grid columns (282px). Trend colors: Neutral, Up (success), Down (error).",
+      "variants": [
+        {
+          "figma": "Trend=Neutral",
+          "use": "No change; trend text Text/secondary."
+        },
+        {
+          "figma": "Trend=Up",
+          "use": "Positive change in success color."
+        },
+        {
+          "figma": "Trend=Down",
+          "use": "Negative change in error color."
+        }
+      ],
+      "do": [
+        "Use four across on the 12-column grid",
+        "Always state the comparison period"
+      ],
+      "dont": [
+        "Use Up/Down colors for anything other than direction of change"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-16",
+        "Padding: spacing-16",
+        "Radius: radius-16",
+        "Fill: Surface/page, Effect: Elevation/shadow-4"
+      ],
+      "props": {
+        "metric": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Metric`: the KPI name."
+        },
+        "value": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Value`."
+        },
+        "trend": {
+          "type": "\"neutral\" | \"up\" | \"down\"",
+          "required": false,
+          "description": "Figma `Trend`: direction of change only."
+        },
+        "trendLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Trend text. Always state the comparison period. (A text layer in Figma, not a property.)"
+        }
+      }
+    },
+    {
+      "name": "NavItem",
+      "import": "import { NavItem } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "28:84",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=28-84"
+      },
+      "storybook": "Navigation/Nav Item",
+      "summary": "Side-navigation row. Expanded shows icon and label; Collapsed shows the icon only, with the count overlaid on the icon.",
+      "variants": [
+        {
+          "figma": "Mode=Expanded",
+          "use": "Icon + label + optional count. Width fills the 192px item column."
+        },
+        {
+          "figma": "Mode=Collapsed",
+          "use": "Icon only, for the 64px rail."
+        },
+        {
+          "figma": "State=Default",
+          "use": "No fill. Icon/text: on-inverse-subtle."
+        },
+        {
+          "figma": "State=Hover",
+          "use": "Fill: Surface/inverse-hover. Icon/text: on-inverse."
+        },
+        {
+          "figma": "State=Selected",
+          "use": "Fill: Surface/inverse-selected. Icon/text: on-inverse."
+        }
+      ],
+      "do": [
+        "Have exactly one Selected item at a time",
+        "Keep labels to one or two words",
+        "Show the count only for actionable items"
+      ],
+      "dont": [
+        "Use on light surfaces; it is built for Surface/inverse",
+        "Mix Expanded and Collapsed items in one nav"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-12",
+        "Padding: spacing-0 × spacing-16",
+        "Radius: radius-8",
+        "Selected fill: Surface/inverse-selected, Hover: Surface/inverse-hover"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Label`. One or two words."
+        },
+        "icon": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Icon` (instance swap → Font Awesome icon name)."
+        },
+        "showCount": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show count`. Defaults to true when `count` is set."
+        },
+        "count": {
+          "type": "string | number",
+          "required": false,
+          "description": "Figma `Count`. Show only for actionable items."
+        },
+        "mode": {
+          "type": "\"expanded\" | \"collapsed\"",
+          "required": false,
+          "description": "Figma `Mode`. Collapsed shows the icon only (label becomes the tooltip and accessible name)."
+        },
+        "selected": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `State=Selected`. Sets aria-current=\"page\". Hover is a browser state."
+        },
+        "asChild": {
+          "type": "boolean",
+          "required": false,
+          "description": "Render as the child element (e.g. a router link) while keeping Nav Item styles."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false
+        }
+      }
+    },
+    {
       "name": "Overlay",
       "import": "import { Overlay } from \"@criteria/ui\";",
       "figma": {
@@ -418,6 +620,254 @@
         "Size: 1728 × 1117"
       ],
       "props": {}
+    },
+    {
+      "name": "PageHeader",
+      "import": "import { PageHeader } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:515",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-515"
+      },
+      "storybook": "Layout/Page Header",
+      "summary": "Page-level title with optional overline, description and action. Large = H1, Medium = H2.",
+      "variants": [
+        {
+          "figma": "Size=Large",
+          "use": "H1 page title."
+        },
+        {
+          "figma": "Size=Medium",
+          "use": "H2 sub-page title."
+        }
+      ],
+      "do": [
+        "Use one Large header per page"
+      ],
+      "dont": [
+        "Use inside cards; use Section Header"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-24",
+        "Text gap: spacing-4"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`."
+        },
+        "showOverline": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show overline`. Defaults to true when `overline` is set."
+        },
+        "overline": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Overline`, e.g. \"HI AMY,\"."
+        },
+        "showSubtitle": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show subtitle`. Defaults to true when `subtitle` is set."
+        },
+        "subtitle": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Subtitle`."
+        },
+        "showAction": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show action`. Defaults to true when `actionLabel` is set."
+        },
+        "actionLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Label of the Secondary md action Button."
+        },
+        "onAction": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
+        },
+        "size": {
+          "type": "\"large\" | \"medium\"",
+          "required": false,
+          "description": "Figma `Size`: Large = H1, Medium = H2."
+        }
+      }
+    },
+    {
+      "name": "ProgressRing",
+      "import": "import { ProgressRing } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "31:85",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=31-85"
+      },
+      "storybook": "Onboarding/Progress Ring",
+      "summary": "Setup completion ring: Surface/secondary track with an Icon/action progress segment, plus an optional label.",
+      "variants": [
+        {
+          "figma": "Progress=0 / 25 / 50 / 75 / 100",
+          "use": "Progress segment length."
+        }
+      ],
+      "do": [
+        "Round to the nearest variant",
+        "Show the label when the ring stands alone"
+      ],
+      "dont": [
+        "Use for loading or indeterminate progress"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-8",
+        "Track: Surface/secondary, Progress: Icon/action"
+      ],
+      "props": {
+        "progress": {
+          "type": "number",
+          "required": false,
+          "description": "Figma `Progress`: 0–100 (Figma shows 0/25/50/75/100; any value works in code)."
+        },
+        "showLabel": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show label`. Show it when the ring stands alone."
+        },
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Label text. Defaults to \"<progress>% complete\"."
+        }
+      }
+    },
+    {
+      "name": "SectionCard",
+      "import": "import { SectionCard } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "30:68",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=30-68"
+      },
+      "storybook": "Cards/Section Card",
+      "summary": "Bordered content card for Next week's Goals, Energy Levels, Overall Motivators and Strengths Observed. Resize to 1200 (full) or 588 (half).",
+      "variants": [],
+      "do": [
+        "Use 1200 or 588 widths to stay on the grid",
+        "Use the content slot for charts instead of detaching"
+      ],
+      "dont": [
+        "Nest Section Cards inside each other"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-8",
+        "Padding: spacing-16",
+        "Radius: radius-12",
+        "Fill: Surface/page, Stroke: Border/subtle, Stroke/stroke-thin",
+        "Link: Text/action"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`."
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Body`."
+        },
+        "showOverline": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show overline`. Defaults to true when `overline` is set."
+        },
+        "overline": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Overline`: a sub-section label such as \"BLOCKERS\"."
+        },
+        "showFooter": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show footer`. Defaults to true when `detail` or `linkLabel` is set."
+        },
+        "detail": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Detail`: footer text."
+        },
+        "showLink": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show link`. Defaults to true when `linkLabel` is set."
+        },
+        "linkLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Link`: footer link text, e.g. \"More details\"."
+        },
+        "linkHref": {
+          "type": "string",
+          "required": false,
+          "description": "Link target. Without it the link renders as a button that calls `onLinkClick`."
+        },
+        "onLinkClick": {
+          "type": "MouseEventHandler<HTMLElement>",
+          "required": false
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Figma `Show content slot`: charts or custom content go in `children`."
+        }
+      }
+    },
+    {
+      "name": "Sparkline",
+      "import": "import { Sparkline } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "50:487",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=50-487"
+      },
+      "storybook": "Charts/Sparkline",
+      "summary": "Compact trend chart for cards. Up = Chart/positive, Down = Chart/negative.",
+      "variants": [
+        {
+          "figma": "Trend=Up",
+          "use": "Chart/positive line + positive fill."
+        },
+        {
+          "figma": "Trend=Down",
+          "use": "Chart/negative line + negative fill."
+        }
+      ],
+      "do": [
+        "Use inside cards such as Person Status Card"
+      ],
+      "dont": [
+        "Add axes or labels; use Line Chart instead"
+      ],
+      "tokens": [
+        "Size: 336 × 64",
+        "Up: Chart/positive, Down: Chart/negative"
+      ],
+      "props": {
+        "trend": {
+          "type": "\"up\" | \"down\"",
+          "required": false,
+          "description": "Figma `Trend`: Up = Chart/positive, Down = Chart/negative. Defaults to the direction of `data`."
+        },
+        "data": {
+          "type": "number[]",
+          "required": false,
+          "description": "Values, oldest first. Defaults to Figma's sample shape."
+        },
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Accessible description, e.g. \"Sentiment rising over 4 weeks\". Omit to hide from screen readers."
+        }
+      }
     },
     {
       "name": "StatusLabel",
@@ -476,6 +926,53 @@
           "type": "boolean",
           "required": false,
           "description": "Figma `Show label`. When false only the dot shows; the text stays available to screen readers and as a tooltip."
+        }
+      }
+    },
+    {
+      "name": "StepStatus",
+      "import": "import { StepStatus } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "31:99",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=31-99"
+      },
+      "storybook": "Onboarding/Step Status",
+      "summary": "Right-hand progress for a setup step: count, time or status, and a ring or check.",
+      "variants": [
+        {
+          "figma": "Type=Incomplete",
+          "use": "Count + time estimate, empty indicator (Border/primary, Stroke/stroke-medium)."
+        },
+        {
+          "figma": "Type=Complete",
+          "use": "Shows a check in the indicator."
+        }
+      ],
+      "do": [
+        "Use inside Setup Accordion"
+      ],
+      "dont": [
+        "Use outside setup flows"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-12",
+        "Indicator stroke: Border/primary, Stroke/stroke-medium"
+      ],
+      "props": {
+        "type": {
+          "type": "\"incomplete\" | \"complete\"",
+          "required": false,
+          "description": "Figma `Type`."
+        },
+        "count": {
+          "type": "string",
+          "required": false,
+          "description": "Count line, e.g. \"1 of 3 complete\". (A text layer in Figma, not a property.)"
+        },
+        "detail": {
+          "type": "string",
+          "required": false,
+          "description": "Detail line: time or status, e.g. \"About 4 minutes\". (A text layer in Figma, not a property.)"
         }
       }
     },
