@@ -16,6 +16,15 @@ import { Button, Badge } from "@criteria/ui";
 ```
 - Light theme is the default. Add `class="dark"` to `<html>` for dark mode. Never pass colors as props.
 
+## Checkpoints (when an agent must stop and wait for the owner)
+1. The plan, before any code is written.
+2. The table mapping shadcn's theme variables to the tokens, before theme code.
+3. The first component, Button, compared with Figma in light and dark, with its Code Connect file.
+4. Anything about to leave the computer: a push to GitHub, publishing Code Connect, publishing the package.
+
+Outside these, work in long stretches and commit often. Never handle the owner's passwords or tokens: sign-ins and publishing are done by the owner.
+*Status: 1–3 approved.*
+
 ## Hard rules
 1. **Use a library component before writing UI.** Look it up in `components.manifest.json` or Storybook. Never re-create a Button, Badge, card and so on by hand.
 2. **Only tokens, never raw values.** No hex colors, no px values, no Tailwind default palette (`bg-blue-500`) and no arbitrary values (`p-[13px]`). Tailwind's default color, spacing and radius scales are switched off.
