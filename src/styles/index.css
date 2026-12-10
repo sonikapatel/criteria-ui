@@ -1,0 +1,85 @@
+/* Check-Ins UI stylesheet. Apps import this once: import "@criteria/ui/styles.css" */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/figtree";
+@import "./tokens.css";
+@import "./theme.css";
+@import "./type-utilities.css";
+
+@source "../";
+
+/* Dark mode: add class="dark" to <html> (or any ancestor). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* shadcn/ui theme bridge (approved mapping, checkpoint 1). shadcn parts read these names. */
+:root {
+  --background: var(--surface-page);
+  --foreground: var(--text-primary);
+  --card: var(--surface-page);
+  --card-foreground: var(--text-primary);
+  --popover: var(--surface-raised);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--surface-action);
+  --primary-foreground: var(--text-on-action);
+  --secondary: var(--surface-secondary);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--surface-primary);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--surface-action-hover-light);
+  --accent-foreground: var(--text-action);
+  --destructive: var(--surface-error-strong);
+  --destructive-foreground: var(--text-on-error);
+  --border: var(--border-subtle);
+  --input: var(--border-secondary);
+  --ring: var(--border-focus);
+  --radius: var(--radius-8);
+  --chart-1: var(--chart-series-1);
+  --chart-2: var(--chart-series-2);
+  --chart-3: var(--chart-series-3);
+  --sidebar: var(--surface-inverse);
+  --sidebar-foreground: var(--text-on-inverse);
+  --sidebar-accent: var(--surface-inverse-hover);
+  --sidebar-accent-foreground: var(--text-on-inverse);
+  --sidebar-primary: var(--surface-inverse-selected);
+  --sidebar-primary-foreground: var(--text-on-inverse);
+  --sidebar-border: var(--surface-inverse-hover);
+  --sidebar-ring: var(--border-focus);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  *, ::before, ::after { border-color: var(--border-subtle); }
+  body { background: var(--surface-page); color: var(--text-primary); font-family: var(--font-family-sans); }
+}

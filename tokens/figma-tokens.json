@@ -1,0 +1,802 @@
+{
+  "meta": {
+    "file": "uKAEbgZB4J49d3jKedh4T0",
+    "page": "41:44"
+  },
+  "color": {
+    "Surface/page": {
+      "css": "--surface-page",
+      "light": "#ffffff",
+      "dark": "#1b1c1e",
+      "description": "Primary page/canvas background. The lowest layer of the interface."
+    },
+    "Surface/primary": {
+      "css": "--surface-primary",
+      "light": "#efeff0",
+      "dark": "#292b2e",
+      "description": "Default container and card fill. Use for input fields, cards, and panels."
+    },
+    "Surface/secondary": {
+      "css": "--surface-secondary",
+      "light": "#dfe0e2",
+      "dark": "#3a3c41",
+      "description": "Nested containers, sidebars, secondary panels. One step darker than primary."
+    },
+    "Surface/raised": {
+      "css": "--surface-raised",
+      "light": "#ffffff",
+      "dark": "#292b2e",
+      "description": "Elevated cards, modals, popovers, and dropdowns. Pairs with Elevation styles."
+    },
+    "Surface/action": {
+      "css": "--surface-action",
+      "light": "#0b4ac2",
+      "dark": "#6697f6",
+      "description": "Primary action buttons and active interactive surfaces."
+    },
+    "Surface/action-hover": {
+      "css": "--surface-action-hover",
+      "light": "#093da1",
+      "dark": "#4b85f5",
+      "description": "Hover state for primary action surfaces."
+    },
+    "Surface/action-hover-light": {
+      "css": "--surface-action-hover-light",
+      "light": "#eff4fc",
+      "dark": "#07193d",
+      "description": "Subtle hover background for secondary interactive areas (list items, table rows)."
+    },
+    "Surface/disabled": {
+      "css": "--surface-disabled",
+      "light": "#c4c6ca",
+      "dark": "#3a3c41",
+      "description": "Disabled container backgrounds. Signals non-interactive state."
+    },
+    "Surface/success": {
+      "css": "--surface-success",
+      "light": "#ebf5ee",
+      "dark": "#1a3d27",
+      "description": "Success feedback containers — alert banners, toast backgrounds, status badges."
+    },
+    "Surface/success-hover": {
+      "css": "--surface-success-hover",
+      "light": "#d6ebde",
+      "dark": "#112719",
+      "description": "Hover state for success-tinted interactive surfaces."
+    },
+    "Surface/success-strong": {
+      "css": "--surface-success-strong",
+      "light": "#2b7346",
+      "dark": "#81cf9e",
+      "description": "High-contrast success surface — filled badges, progress indicators."
+    },
+    "Surface/success-strong-hover": {
+      "css": "--surface-success-strong-hover",
+      "light": "#225936",
+      "dark": "#aee0c0",
+      "description": "Hover state for strong success surfaces."
+    },
+    "Surface/error": {
+      "css": "--surface-error",
+      "light": "#f8e9e7",
+      "dark": "#47130f",
+      "description": "Error feedback containers — inline validation, alert backgrounds."
+    },
+    "Surface/error-hover": {
+      "css": "--surface-error-hover",
+      "light": "#f1d2d0",
+      "dark": "#2e0c0a",
+      "description": "Hover state for error-tinted interactive surfaces."
+    },
+    "Surface/error-strong": {
+      "css": "--surface-error-strong",
+      "light": "#881e16",
+      "dark": "#e7726a",
+      "description": "High-contrast error surface — filled error badges, destructive indicators."
+    },
+    "Surface/error-strong-hover": {
+      "css": "--surface-error-strong-hover",
+      "light": "#691711",
+      "dark": "#efa49f",
+      "description": "Hover state for strong error surfaces."
+    },
+    "Surface/warning": {
+      "css": "--surface-warning",
+      "light": "#fbf4e8",
+      "dark": "#533708",
+      "description": "Warning feedback containers — caution banners, alert backgrounds."
+    },
+    "Surface/warning-hover": {
+      "css": "--surface-warning-hover",
+      "light": "#f6e8cf",
+      "dark": "#372505",
+      "description": "Hover state for warning-tinted interactive surfaces."
+    },
+    "Surface/warning-strong": {
+      "css": "--surface-warning-strong",
+      "light": "#9b6506",
+      "dark": "#f8bf5c",
+      "description": "High-contrast warning surface — filled warning badges."
+    },
+    "Surface/warning-strong-hover": {
+      "css": "--surface-warning-strong-hover",
+      "light": "#794f05",
+      "dark": "#fbd697",
+      "description": "Hover state for strong warning surfaces."
+    },
+    "Surface/info": {
+      "css": "--surface-info",
+      "light": "#eff4fc",
+      "dark": "#0a2559",
+      "description": "Informational containers — info banners, tip callouts."
+    },
+    "Surface/info-hover": {
+      "css": "--surface-info-hover",
+      "light": "#d6e1f7",
+      "dark": "#07193d",
+      "description": "Hover state for info-tinted interactive surfaces."
+    },
+    "Surface/info-strong": {
+      "css": "--surface-info-strong",
+      "light": "#093da1",
+      "dark": "#6697f6",
+      "description": "High-contrast info surface — filled info badges."
+    },
+    "Surface/info-strong-hover": {
+      "css": "--surface-info-strong-hover",
+      "light": "#07307f",
+      "dark": "#a0bffa",
+      "description": "Hover state for strong info surfaces."
+    },
+    "Surface/neutral": {
+      "css": "--surface-neutral",
+      "light": "#efeff0",
+      "dark": "#292b2e",
+      "description": "Neutral containers — default badges, tags, chips."
+    },
+    "Surface/neutral-hover": {
+      "css": "--surface-neutral-hover",
+      "light": "#dfe0e2",
+      "dark": "#1b1c1e",
+      "description": "Hover state for neutral interactive surfaces."
+    },
+    "Surface/neutral-strong": {
+      "css": "--surface-neutral-strong",
+      "light": "#4a4e54",
+      "dark": "#a3a7ae",
+      "description": "High-contrast neutral surface — filled neutral badges."
+    },
+    "Surface/neutral-strong-hover": {
+      "css": "--surface-neutral-strong-hover",
+      "light": "#3a3c41",
+      "dark": "#c4c6ca",
+      "description": "Hover state for strong neutral surfaces."
+    },
+    "Text/primary": {
+      "css": "--text-primary",
+      "light": "#292b2e",
+      "dark": "#ffffff",
+      "description": "Main body text, headings, and high-emphasis content."
+    },
+    "Text/secondary": {
+      "css": "--text-secondary",
+      "light": "#4a4e54",
+      "dark": "#efeff0",
+      "description": "Supporting text, descriptions, helper text, metadata."
+    },
+    "Text/tertiary": {
+      "css": "--text-tertiary",
+      "light": "#6c717a",
+      "dark": "#838791",
+      "description": "Placeholder text, input hints, low-emphasis labels."
+    },
+    "Text/on-action": {
+      "css": "--text-on-action",
+      "light": "#ffffff",
+      "dark": "#1b1c1e",
+      "description": "Text on action-colored surfaces (primary buttons)."
+    },
+    "Text/action": {
+      "css": "--text-action",
+      "light": "#0b4ac2",
+      "dark": "#4b85f5",
+      "description": "Clickable text links, inline actions."
+    },
+    "Text/action-hover": {
+      "css": "--text-action-hover",
+      "light": "#093da1",
+      "dark": "#6697f6",
+      "description": "Hover state for action text links."
+    },
+    "Text/disabled": {
+      "css": "--text-disabled",
+      "light": "#4a4e54",
+      "dark": "#a3a7ae",
+      "description": "Disabled text content. Paired with Surface/disabled."
+    },
+    "Text/success": {
+      "css": "--text-success",
+      "light": "#2b7346",
+      "dark": "#81cf9e",
+      "description": "Success messaging — confirmation text, positive feedback."
+    },
+    "Text/error": {
+      "css": "--text-error",
+      "light": "#881e16",
+      "dark": "#e7726a",
+      "description": "Error messaging — validation text, inline errors."
+    },
+    "Text/warning": {
+      "css": "--text-warning",
+      "light": "#794f05",
+      "dark": "#f8bf5c",
+      "description": "Warning messaging — caution text, deprecation notices."
+    },
+    "Text/info": {
+      "css": "--text-info",
+      "light": "#0b4ac2",
+      "dark": "#6697f6",
+      "description": "Informational text — tips, contextual guidance."
+    },
+    "Text/neutral": {
+      "css": "--text-neutral",
+      "light": "#4a4e54",
+      "dark": "#a3a7ae",
+      "description": "Neutral-context text — default badge labels, metadata."
+    },
+    "Text/on-neutral": {
+      "css": "--text-on-neutral",
+      "light": "#ffffff",
+      "dark": "#1b1c1e",
+      "description": "Text on strong neutral surfaces."
+    },
+    "Text/on-success": {
+      "css": "--text-on-success",
+      "light": "#ffffff",
+      "dark": "#1b1c1e",
+      "description": "Text on strong success surfaces."
+    },
+    "Text/on-warning": {
+      "css": "--text-on-warning",
+      "light": "#ffffff",
+      "dark": "#1b1c1e",
+      "description": "Text on strong warning surfaces."
+    },
+    "Text/on-error": {
+      "css": "--text-on-error",
+      "light": "#ffffff",
+      "dark": "#1b1c1e",
+      "description": "Text on strong error surfaces."
+    },
+    "Text/on-info": {
+      "css": "--text-on-info",
+      "light": "#ffffff",
+      "dark": "#1b1c1e",
+      "description": "Text on strong info surfaces."
+    },
+    "Icon/primary": {
+      "css": "--icon-primary",
+      "light": "#292b2e",
+      "dark": "#ffffff",
+      "description": "Primary icons — navigation, action icons, high-emphasis."
+    },
+    "Icon/secondary": {
+      "css": "--icon-secondary",
+      "light": "#4a4e54",
+      "dark": "#efeff0",
+      "description": "Supporting icons — input adornments, list markers."
+    },
+    "Icon/tertiary": {
+      "css": "--icon-tertiary",
+      "light": "#6c717a",
+      "dark": "#838791",
+      "description": "Low-emphasis icons — decorative, hint icons."
+    },
+    "Icon/on-action": {
+      "css": "--icon-on-action",
+      "light": "#ffffff",
+      "dark": "#1b1c1e",
+      "description": "Icons on action-colored surfaces (button icons)."
+    },
+    "Icon/action": {
+      "css": "--icon-action",
+      "light": "#0b4ac2",
+      "dark": "#4b85f5",
+      "description": "Interactive standalone icons — icon buttons, toggles."
+    },
+    "Icon/action-hover": {
+      "css": "--icon-action-hover",
+      "light": "#093da1",
+      "dark": "#6697f6",
+      "description": "Hover state for interactive icons."
+    },
+    "Icon/disabled": {
+      "css": "--icon-disabled",
+      "light": "#4a4e54",
+      "dark": "#a3a7ae",
+      "description": "Disabled icon state."
+    },
+    "Icon/success": {
+      "css": "--icon-success",
+      "light": "#2b7346",
+      "dark": "#81cf9e",
+      "description": "Success indicator icons — check marks, confirmations."
+    },
+    "Icon/error": {
+      "css": "--icon-error",
+      "light": "#881e16",
+      "dark": "#e7726a",
+      "description": "Error indicator icons — alert triangles, close marks."
+    },
+    "Icon/warning": {
+      "css": "--icon-warning",
+      "light": "#794f05",
+      "dark": "#f8bf5c",
+      "description": "Warning indicator icons."
+    },
+    "Border/primary": {
+      "css": "--border-primary",
+      "light": "#838791",
+      "dark": "#6c717a",
+      "description": "Default borders — input outlines, card borders."
+    },
+    "Border/secondary": {
+      "css": "--border-secondary",
+      "light": "#c4c6ca",
+      "dark": "#3a3c41",
+      "description": "Subtle borders — dividers between sections."
+    },
+    "Border/subtle": {
+      "css": "--border-subtle",
+      "light": "#dfe0e2",
+      "dark": "#292b2e",
+      "description": "Lightest borders — hairline separators, nested dividers."
+    },
+    "Border/action": {
+      "css": "--border-action",
+      "light": "#417ef4",
+      "dark": "#417ef4",
+      "description": "Active/selected borders — selected cards, active tabs."
+    },
+    "Border/action-hover": {
+      "css": "--border-action-hover",
+      "light": "#093da1",
+      "dark": "#4b85f5",
+      "description": "Hover state for interactive borders."
+    },
+    "Border/focus": {
+      "css": "--border-focus",
+      "light": "#417ef4",
+      "dark": "#4b85f5",
+      "description": "Focus ring color — keyboard focus indicators. Use at 2px weight."
+    },
+    "Border/disabled": {
+      "css": "--border-disabled",
+      "light": "#c4c6ca",
+      "dark": "#3a3c41",
+      "description": "Disabled border state. Paired with Surface/disabled."
+    },
+    "Border/success": {
+      "css": "--border-success",
+      "light": "#3fa665",
+      "dark": "#3fa665",
+      "description": "Success-context borders — validated inputs, success cards."
+    },
+    "Border/error": {
+      "css": "--border-error",
+      "light": "#c52b20",
+      "dark": "#c52b20",
+      "description": "Error-context borders — invalid inputs, error cards."
+    },
+    "Border/warning": {
+      "css": "--border-warning",
+      "light": "#be7b08",
+      "dark": "#f59f0a",
+      "description": "Warning-context borders — caution indicators."
+    },
+    "Border/neutral": {
+      "css": "--border-neutral",
+      "light": "#6c717a",
+      "dark": "#6c717a",
+      "description": "Neutral-context borders — default badge outlines."
+    },
+    "Border/info": {
+      "css": "--border-info",
+      "light": "#417ef4",
+      "dark": "#417ef4",
+      "description": "Info-context borders — info card outlines."
+    },
+    "Surface/inverse": {
+      "css": "--surface-inverse",
+      "light": "#0f172a",
+      "dark": "#020617",
+      "description": "Dark navigation surface (side navigation, App Shell rail, modal scrim)."
+    },
+    "Surface/inverse-selected": {
+      "css": "--surface-inverse-selected",
+      "light": "#425cc7",
+      "dark": "#425cc7",
+      "description": "Selected item on an inverse surface (selected Nav Item, logo tile, count bubble)."
+    },
+    "Surface/inverse-hover": {
+      "css": "--surface-inverse-hover",
+      "light": "#1e293b",
+      "dark": "#1e293b",
+      "description": "Hovered item on an inverse surface."
+    },
+    "Text/on-inverse": {
+      "css": "--text-on-inverse",
+      "light": "#f9fafb",
+      "dark": "#f9fafb",
+      "description": "Primary text on inverse surfaces."
+    },
+    "Text/on-inverse-subtle": {
+      "css": "--text-on-inverse-subtle",
+      "light": "#9ca3af",
+      "dark": "#9ca3af",
+      "description": "Secondary or resting text on inverse surfaces (unselected Nav Item labels)."
+    },
+    "Icon/on-inverse": {
+      "css": "--icon-on-inverse",
+      "light": "#f9fafb",
+      "dark": "#f9fafb",
+      "description": "Icons on inverse surfaces (selected or hovered)."
+    },
+    "Icon/on-inverse-subtle": {
+      "css": "--icon-on-inverse-subtle",
+      "light": "#9ca3af",
+      "dark": "#9ca3af",
+      "description": "Resting icons on inverse surfaces."
+    },
+    "Chart/series-1": {
+      "css": "--chart-series-1",
+      "light": "#425cc7",
+      "dark": "#7d8fda",
+      "description": "Primary series (blue)"
+    },
+    "Chart/series-2": {
+      "css": "--chart-series-2",
+      "light": "#43cfd6",
+      "dark": "#6fdde2",
+      "description": "Second series (teal)"
+    },
+    "Chart/series-3": {
+      "css": "--chart-series-3",
+      "light": "#ff5d3a",
+      "dark": "#ff8a70",
+      "description": "Third series (orange)"
+    },
+    "Chart/series-soft": {
+      "css": "--chart-series-soft",
+      "light": "#7d8fda",
+      "dark": "#a3b0e6",
+      "description": "Single-series line (energy)"
+    },
+    "Chart/area-fill": {
+      "css": "--chart-area-fill",
+      "light": "#425cc729",
+      "dark": "#7d8fda29",
+      "description": "Area under single-series line"
+    },
+    "Chart/axis": {
+      "css": "--chart-axis",
+      "light": "#c9c9c9",
+      "dark": "#4a4f5c",
+      "description": "Axis line"
+    },
+    "Chart/gridline": {
+      "css": "--chart-gridline",
+      "light": "#ededed",
+      "dark": "#2e3340",
+      "description": "Grid lines"
+    },
+    "Chart/positive": {
+      "css": "--chart-positive",
+      "light": "#22c55e",
+      "dark": "#4ade80",
+      "description": "Positive trend line"
+    },
+    "Chart/positive-fill": {
+      "css": "--chart-positive-fill",
+      "light": "#22c55e24",
+      "dark": "#4ade8024",
+      "description": "Positive trend area"
+    },
+    "Chart/negative": {
+      "css": "--chart-negative",
+      "light": "#c52b20",
+      "dark": "#f87171",
+      "description": "Negative trend line"
+    },
+    "Chart/negative-fill": {
+      "css": "--chart-negative-fill",
+      "light": "#c52b2024",
+      "dark": "#f8717124",
+      "description": "Negative trend area"
+    },
+    "Elevation/shadow-0": {
+      "css": "--elevation-shadow-0",
+      "light": "#1b1c1e00",
+      "dark": "#00000000",
+      "description": "Shadow color for Elevation/0."
+    },
+    "Elevation/shadow-1": {
+      "css": "--elevation-shadow-1",
+      "light": "#1b1c1e14",
+      "dark": "#0000003d",
+      "description": "Shadow color for Elevation/1."
+    },
+    "Elevation/shadow-2": {
+      "css": "--elevation-shadow-2",
+      "light": "#1b1c1e1f",
+      "dark": "#00000052",
+      "description": "Shadow color for Elevation/2."
+    },
+    "Elevation/shadow-3": {
+      "css": "--elevation-shadow-3",
+      "light": "#1b1c1e29",
+      "dark": "#00000066",
+      "description": "Shadow color for Elevation/3."
+    },
+    "Elevation/shadow-4": {
+      "css": "--elevation-shadow-4",
+      "light": "#1b1c1e29",
+      "dark": "#00000070",
+      "description": "Shadow color for Elevation/4."
+    },
+    "Elevation/shadow-5": {
+      "css": "--elevation-shadow-5",
+      "light": "#1b1c1e3d",
+      "dark": "#0000008f",
+      "description": "Shadow color for Elevation/5."
+    }
+  },
+  "spacing": [
+    0,
+    4,
+    8,
+    10,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96,
+    100,
+    104,
+    108,
+    112,
+    116,
+    120,
+    124,
+    128
+  ],
+  "radius": [
+    0,
+    4,
+    8,
+    10,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32,
+    36,
+    40,
+    44,
+    48,
+    52,
+    56,
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96,
+    100,
+    104,
+    108,
+    112,
+    116,
+    120,
+    124,
+    128,
+    "full"
+  ],
+  "stroke": {
+    "Stroke/stroke-thin": {
+      "css": "--stroke-thin",
+      "value": 1
+    },
+    "Stroke/stroke-medium": {
+      "css": "--stroke-medium",
+      "value": 2
+    }
+  },
+  "text": {
+    "Title-1": {
+      "size": 72,
+      "lineHeight": "88px",
+      "weights": [
+        "Regular",
+        "Medium",
+        "Bold"
+      ]
+    },
+    "Title-2": {
+      "size": 64,
+      "lineHeight": "76px",
+      "weights": [
+        "Regular",
+        "Medium",
+        "Bold"
+      ]
+    },
+    "Title-3": {
+      "size": 56,
+      "lineHeight": "68px",
+      "weights": [
+        "Regular",
+        "Medium",
+        "Bold"
+      ]
+    },
+    "Heading-1": {
+      "size": 32,
+      "lineHeight": "40px",
+      "weights": [
+        "Medium",
+        "Semi Bold"
+      ]
+    },
+    "Heading-2": {
+      "size": 24,
+      "lineHeight": "32px",
+      "weights": [
+        "Medium",
+        "Semi Bold"
+      ]
+    },
+    "Heading-3": {
+      "size": 20,
+      "lineHeight": "28px",
+      "weights": [
+        "Medium",
+        "Semi Bold"
+      ]
+    },
+    "Body-1": {
+      "size": 18,
+      "lineHeight": 1.6,
+      "weights": [
+        "Regular",
+        "Medium"
+      ]
+    },
+    "Body-2": {
+      "size": 16,
+      "lineHeight": 1.6,
+      "weights": [
+        "Regular",
+        "Medium"
+      ]
+    },
+    "Body-3": {
+      "size": 14,
+      "lineHeight": 1.6,
+      "weights": [
+        "Regular",
+        "Medium"
+      ]
+    },
+    "Body-4": {
+      "size": 12,
+      "lineHeight": 1.6,
+      "weights": [
+        "Regular",
+        "Medium"
+      ]
+    },
+    "Label-1": {
+      "size": 16,
+      "lineHeight": 1.6,
+      "weights": [
+        "Regular",
+        "Medium",
+        "Semi Bold",
+        "Bold"
+      ]
+    },
+    "Label-2": {
+      "size": 14,
+      "lineHeight": 1.6,
+      "weights": [
+        "Regular",
+        "Medium",
+        "Semi Bold",
+        "Bold"
+      ]
+    },
+    "Label-3": {
+      "size": 12,
+      "lineHeight": 1.6,
+      "weights": [
+        "Regular",
+        "Medium",
+        "Semi Bold",
+        "Bold"
+      ]
+    },
+    "Caption-1": {
+      "size": 10,
+      "lineHeight": 1.6,
+      "weights": [
+        "Medium",
+        "Semi Bold"
+      ]
+    },
+    "Caption-2": {
+      "size": 8,
+      "lineHeight": 1.6,
+      "weights": [
+        "Medium",
+        "Semi Bold"
+      ]
+    }
+  },
+  "textFamily": "Figtree",
+  "letterSpacing": "0em",
+  "effect": {
+    "Elevation/0": {
+      "y": 0,
+      "blur": 0,
+      "color": "Elevation/shadow-0"
+    },
+    "Elevation/1": {
+      "y": 1,
+      "blur": 2,
+      "color": "Elevation/shadow-1"
+    },
+    "Elevation/2": {
+      "y": 2,
+      "blur": 8,
+      "color": "Elevation/shadow-2"
+    },
+    "Elevation/3": {
+      "y": 4,
+      "blur": 16,
+      "color": "Elevation/shadow-3"
+    },
+    "Elevation/4": {
+      "y": 8,
+      "blur": 24,
+      "color": "Elevation/shadow-4"
+    },
+    "Elevation/5": {
+      "y": 16,
+      "blur": 32,
+      "color": "Elevation/shadow-5"
+    }
+  }
+}

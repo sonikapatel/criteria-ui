@@ -1,0 +1,130 @@
+{
+"25:63": {
+ "s": "Icon glyph from Font Awesome 6 Free Solid. Set the Glyph text to the icon name. Used inside Buttons, Icon Buttons, Nav Items and cards for visual cues.",
+ "v": [["Size=12","Inline micro icon for dense meta text."],["Size=16","Default for buttons, nav items, inputs and table rows."],["Size=20","Icon Box, Icon Label Item and card headers."],["Size=24","Avatars, illustrations and empty-state slots."],["Size=32","Large feature or empty-state moments."]],
+ "a": [["Glyph","Text layer holding the Font Awesome icon name. Fill: Icon/primary by default."]],
+ "do": ["Override the glyph fill only with Icon/* tokens (secondary, action, on-action, on-inverse)","Match icon size to the host component (16 in sm/md buttons)","Pair icon-only usage with an accessible label in code"],
+ "dont": ["Use raw hex colors on the glyph","Scale the icon frame instead of choosing a Size variant","Mix icon families inside one component"],
+ "t": ["Fill: Icon/primary (default)","Sizes: 12 / 16 / 20 / 24 / 32px square","Layout: Horizontal, spacing-0, no padding"]
+},
+"26:407": {
+ "s": "Primary action control. Use for submitting, confirming and navigating to the next step. Rounded shape is for app chrome; Pill shape is for chat surfaces.",
+ "v": [["Variant=Primary","Main call to action. Fill: Surface/action, label: Text/on-action. Hover → Surface/action-hover, Pressed → Surface/info-strong-hover."],["Variant=Secondary","Outlined alternative action (Edit, Keep private). Fill: Surface/page, stroke: Border/secondary, label: Text/action. Hover → Surface/action-hover-light + Border/action."],["Variant=Ghost","Low-emphasis action with no fill or stroke. Label: Text/action. Hover → Surface/action-hover-light."],["Size=sm / md","sm for dense UI and chat; md for page and form actions."],["State=Default / Hover / Pressed / Focus / Disabled","Focus adds a Border/focus ring. Disabled uses Surface/disabled (Primary) or Border/disabled (Secondary) with Text/disabled."],["Shape=Rounded / Pill","Rounded: Radius/radius-12. Pill: Radius/radius-full."]],
+ "a": [["Container","Horizontal auto layout. Padding: spacing-8 (v) × spacing-12 (h). Item spacing: spacing-4."],["Leading icon","Optional Icon instance (Size=16), hidden by default."],["Label","Button text. Color follows Variant and State."],["Trailing icon","Optional Icon instance (Size=16), hidden by default."]],
+ "do": ["Use one Primary button per view or card","Write labels as short verbs (Send, Continue, Save)","Use Pill shape inside chat, Rounded everywhere else","Use the Disabled state until a form or step is valid"],
+ "dont": ["Place two Primary buttons side by side","Detach to change colors; switch Variant instead","Use Ghost for destructive or primary actions","Mix Pill and Rounded shapes in the same action group"],
+ "t": ["Layout: Horizontal, item spacing: spacing-4","Padding: spacing-8 (vertical) × spacing-12 (horizontal)","Radius: radius-12 (Rounded), radius-full (Pill)","Primary fill: Surface/action, label: Text/on-action","Secondary stroke: Border/secondary, Stroke/stroke-thin","Focus ring: Border/focus"]
+},
+"26:463": {
+ "s": "Circular icon-only action, such as chat Send, close or collapse. sm = 32px with a 16px glyph, md = 36px with a 20px glyph.",
+ "v": [["Variant=Primary","Fill: Surface/action, icon: Icon/on-action. Hover → Surface/action-hover."],["Variant=Secondary","Fill: Surface/page, stroke: Border/secondary, icon: Icon/secondary. Hover → Surface/action-hover-light + Border/action."],["Variant=Ghost","No fill, icon: Icon/secondary. Hover → Surface/action-hover-light, icon: Icon/action."],["Size=sm / md","32px or 36px circle."],["State=Default / Hover / Disabled","Disabled uses Surface/disabled (Primary) or Border/disabled, with Icon/disabled."]],
+ "a": [["Container","Circle with Radius/radius-full. Padding: spacing-8 on all sides."],["Icon","Swappable Icon instance; size follows the Size variant."]],
+ "do": ["Give every instance an accessible name (aria-label) in code","Use Ghost for close, menu and pagination arrows","Use Primary for the chat Send action"],
+ "dont": ["Use for actions whose icon is not universally understood","Add a text label; use Button with a leading icon instead","Resize the circle manually"],
+ "t": ["Padding: spacing-8 (all sides)","Radius: radius-full","Primary fill: Surface/action, icon: Icon/on-action","Secondary stroke: Border/secondary"]
+},
+"26:485": {
+ "s": "Pill status label for context such as \"Shared with Sam\", \"Review before sending\" or \"Private\". Tone maps to Check-Ins semantic surfaces.",
+ "v": [["Tone=Info","Fill: Surface/info, text: Text/info. Default for sharing context."],["Tone=Neutral","Fill: Surface/neutral, text: Text/neutral. Private or inactive context."],["Tone=Success","Fill: Surface/success, text: Text/success. Completed or sent."],["Tone=Warning","Fill: Surface/warning, text: Text/warning. Needs review."],["Tone=Error","Fill: Surface/error, text: Text/error. Failed or blocked."],["Size=sm / md","sm inside cards and chat; md for page-level status."]],
+ "a": [["Container","Horizontal pill. Radius: radius-full. Padding: spacing-4 (v) × spacing-8 (h)."],["Label","Short status text; color follows Tone."]],
+ "do": ["Keep labels to 1–4 words","Pick the tone by meaning, not by color preference","Use in Notice Bar, Summary Card and Thread Divider"],
+ "dont": ["Make badges clickable; use Button or Tag instead","Stack more than two badges together","Use for counts; use Tag for counts"],
+ "t": ["Layout: Horizontal, item spacing: spacing-4","Padding: spacing-4 (vertical) × spacing-8 (horizontal)","Radius: radius-full","Fill: Surface/{tone}, Text: Text/{tone}"]
+},
+"26:498": {
+ "s": "Squared count or owner tag, such as \"23 check-ins\" or \"S/O Aiyu Chen\". Used in section headers, selection panels and project cards.",
+ "v": [["Tone=Info","Fill: Surface/info-hover."],["Tone=Warning","Fill: Surface/warning-hover."],["Tone=Success","Fill: Surface/success-hover."],["Tone=Neutral","Fill: Surface/neutral-hover. Default in Selection Panel and Project Card."],["Tone=Error","Fill: Surface/error-hover."]],
+ "a": [["Container","Horizontal auto layout. Radius: radius-4. Padding: spacing-4 (v) × spacing-8 (h)."],["Label","Text/primary in every tone."]],
+ "do": ["Use for counts, owners and selected items","Use Neutral when the tag carries no status meaning"],
+ "dont": ["Use for status; use Badge or Status Label","Round the corners to a pill; that is Badge"],
+ "t": ["Layout: Horizontal, item spacing: spacing-4","Padding: spacing-4 × spacing-8","Radius: radius-4","Fill: Surface/{tone}-hover, Text: Text/primary"]
+},
+"28:84": {
+ "s": "Side-navigation row. Expanded shows icon and label; Collapsed shows the icon only, with the count overlaid on the icon.",
+ "v": [["Mode=Expanded","Icon + label + optional count. Width fills the 192px item column."],["Mode=Collapsed","Icon only, for the 64px rail."],["State=Default","No fill. Icon/text: on-inverse-subtle."],["State=Hover","Fill: Surface/inverse-hover. Icon/text: on-inverse."],["State=Selected","Fill: Surface/inverse-selected. Icon/text: on-inverse."]],
+ "a": [["Container","Horizontal, height 40. Radius: radius-8. Padding: spacing-0 (v) × spacing-16 (h). Item spacing: spacing-12."],["Icon","Swappable Icon (Size=16)."],["Label","Text/on-inverse-subtle by default."],["Count","Optional pill (Surface/inverse-selected, radius-full) with Text/on-inverse number."]],
+ "do": ["Have exactly one Selected item at a time","Keep labels to one or two words","Show the count only for actionable items"],
+ "dont": ["Use on light surfaces; it is built for Surface/inverse","Mix Expanded and Collapsed items in one nav"],
+ "t": ["Layout: Horizontal, item spacing: spacing-12","Padding: spacing-0 × spacing-16","Radius: radius-8","Selected fill: Surface/inverse-selected, Hover: Surface/inverse-hover"]
+},
+"28:171": {
+ "s": "App side navigation on Surface/inverse. Expanded is 224px with logo, product name, collapse control and labeled items; Collapsed is 64px icons only and is the default in the 1728 screens.",
+ "v": [["Mode=Expanded","224px wide. Shows Header (logo, product name, collapse) and labeled Nav Items."],["Mode=Collapsed","64px rail. Icon-only Nav Items; padding spacing-12 horizontally."]],
+ "a": [["Header","Logo (radius-8, Surface/inverse-selected), product name (Text/on-inverse) and collapse Icon. Item spacing: spacing-10."],["Items","Vertical stack of Nav Item instances. Item spacing: spacing-4."]],
+ "do": ["Let the height fill the viewport","Keep the item order consistent across screens","Use the matching Nav Item Mode for the nav Mode"],
+ "dont": ["Add items that are not top-level destinations","Nest secondary navigation inside the rail"],
+ "t": ["Layout: Vertical, item spacing: spacing-32","Padding: spacing-24 top, spacing-8 bottom, spacing-16 sides (spacing-12 Collapsed)","Fill: Surface/inverse","Width: 224 (Expanded) / 64 (Collapsed), height 1117 default"]
+},
+"28:179": {
+ "s": "A single segment of a Tab Bar or Score Scale. Active uses a raised surface with Elevation/shadow-1.",
+ "v": [["State=Default","No fill. Label: Text/secondary."],["State=Hover","Fill: Surface/secondary."],["State=Active","Fill: Surface/raised + Elevation/shadow-1. Label: Text/primary."]],
+ "a": [["Container","Radius: radius-4. Padding: spacing-8 (v) × spacing-16 (h)."],["Label","Tab text."]],
+ "do": ["Use inside Tab Bar or Score Scale only","Keep labels short and parallel"],
+ "dont": ["Use as a standalone button","Have more than one Active tab in a group"],
+ "t": ["Padding: spacing-8 × spacing-16","Radius: radius-4","Active: Surface/raised, Elevation/shadow-1"]
+},
+"28:180": {
+ "s": "Segmented tab bar on a Surface/primary track. Add or remove Tab instances and set one to Active. Used in Section Header and Chart Card to switch views.",
+ "v": [],
+ "a": [["Track","Horizontal, Surface/primary fill. Radius: radius-8. Padding: spacing-8. Item spacing: spacing-8."],["Tab","Tab instances; exactly one is State=Active."]],
+ "do": ["Use 2–5 tabs","Switch views of the same content (Week / Month)"],
+ "dont": ["Use for page-level navigation","Leave no tab Active"],
+ "t": ["Layout: Horizontal, item spacing: spacing-8","Padding: spacing-8","Radius: radius-8","Fill: Surface/primary"]
+},
+"28:267": {
+ "s": "1728 × 1117 desktop screen frame: Side Navigation plus a content area with the 12-column layout grid. Drop page content into the 1200px slot.",
+ "v": [["Nav=Collapsed","64px rail. Matches the current screens (default)."],["Nav=Expanded","224px nav with labels."]],
+ "a": [["Side Navigation","Side Navigation instance matching the Nav variant."],["Content area","Vertical, Surface/page. Padding: spacing-48 (v) × spacing-24 (h). Item spacing: spacing-24."],["Page content slot","Max 1200 wide, dashed Border/action outline as a guide."]],
+ "do": ["Start every desktop screen from App Shell","Remove the dashed slot outline once content is placed","Keep content inside the 1200px slot"],
+ "dont": ["Resize the frame away from 1728 × 1117 for desktop specs","Place content under the side navigation"],
+ "t": ["Fill: Surface/page","Content padding: spacing-48 × spacing-24, gap spacing-24","Layout grid: Grid/Desktop 1728 · 12 col","Slot stroke: Border/action, Stroke/stroke-thin"]
+},
+"29:53": {
+ "s": "One turn in the check-in conversation. Bot messages are plain text across the 728 column; User messages are right-aligned bubbles on Surface/info, 656 wide. Text wraps.",
+ "v": [["Sender=Bot","Plain text, Text/primary, full 728 width."],["Sender=User","Right-aligned bubble on Surface/info, max 656 wide."]],
+ "a": [["Bubble (User only)","Surface/info container."],["Message","Wrapping text, Text/primary."]],
+ "do": ["Keep the 728 chat column width","Follow bot questions with Quick Replies when answers are predictable"],
+ "dont": ["Put buttons inside a message; use Summary Card or Quick Replies","Change bubble color per user"],
+ "t": ["Width: 728 (Bot), 656 max (User)","Text: Text/primary","User bubble fill: Surface/info"]
+},
+"29:77": {
+ "s": "Message input pinned below the conversation. Default and Focus show the placeholder with a disabled Send; Typing enables Send; Disabled after the check-in closes.",
+ "v": [["State=Default","Stroke: Border/secondary. Placeholder: Text/tertiary. Send disabled."],["State=Focus","Stroke: Border/focus. Send disabled."],["State=Typing","Stroke: Border/focus. Text: Text/primary. Send enabled."],["State=Disabled","Fill: Surface/primary, stroke: Border/disabled, text: Text/disabled."]],
+ "a": [["Container","Pill, radius-full. Fill: Surface/page. Padding: spacing-8 (v), spacing-16 left, spacing-8 right. Item spacing: spacing-12."],["Input text","Placeholder or typed text."],["Send","Icon Button, Primary, md."]],
+ "do": ["Pin to the bottom of the chat column","Enable Send only when there is text"],
+ "dont": ["Use as a general form field; use Search Field or a text input","Hide Send in any state"],
+ "t": ["Layout: Horizontal, item spacing: spacing-12","Padding: spacing-8 (v) × spacing-16 / spacing-8 (h)","Radius: radius-full","Stroke: Border/secondary → Border/focus, Stroke/stroke-thin"]
+},
+"29:87": {
+ "s": "Privacy context under the chat title that tells the person who will see this check-in.",
+ "v": [["Privacy=Shared","Info Badge (\"Shared with …\") and a review-before-sending line."],["Privacy=Private","Neutral Badge (\"Private\")."]],
+ "a": [["Badge","Badge instance, Tone matches Privacy."],["Description","Text/secondary sentence."]],
+ "do": ["Always show under Chat Header","Name the person who will see the summary"],
+ "dont": ["Use as a generic alert or banner"],
+ "t": ["Layout: Horizontal, item spacing: spacing-12","Description: Text/secondary"]
+},
+"29:89": {
+ "s": "Centered chat title with a Notice Bar. Swap the Notice Bar variant for Shared or Private.",
+ "v": [],
+ "a": [["Title","Text/primary, centered."],["Notice Bar","Notice Bar instance."]],
+ "do": ["Use once at the top of each chat thread"],
+ "dont": ["Remove the Notice Bar; privacy context is required"],
+ "t": ["Layout: Vertical, item spacing: spacing-8","Width: 728"]
+},
+"29:181": {
+ "s": "Manager-facing summary the employee reviews in chat. Pending shows Send / Edit / Keep private as Pill buttons; Sent and Private confirm the outcome.",
+ "v": [["Status=Pending","Info badge, actions visible."],["Status=Sent","Success badge, confirms delivery."],["Status=Private","Neutral badge, confirms the summary was kept private."]],
+ "a": [["Status row","Badge + meta (Text/tertiary). Item spacing: spacing-8."],["Title","Text/primary."],["Summary points","Bulleted Text/primary."],["Actions","Primary + two Secondary Pill Buttons, sm. Item spacing: spacing-8."],["Footnote","Text/tertiary privacy reminder."]],
+ "do": ["Show actions only in Pending","Keep summary points to 2–4 bullets"],
+ "dont": ["Include the full conversation","Use Rounded buttons inside chat"],
+ "t": ["Layout: Vertical, item spacing: spacing-12","Padding: spacing-16","Radius: radius-16","Fill: Surface/page, Stroke: Border/subtle, Stroke/stroke-thin"]
+},
+"72:664": {
+ "s": "Lets someone adjust a 1–5 check-in score Bo suggested. Built from Tab components. Use one per score inside Score Adjust Card.",
+ "v": [["Selected=1 … 5","The matching Tab is Active."]],
+ "a": [["Label","Score name (Mood, Progress)."],["Scale 1–5","Surface/primary track of five Tabs. Radius: radius-8. Padding and gap: spacing-8."],["Hint","Optional note, e.g. \"Bo suggested 4 · unchanged\"."]],
+ "do": ["Show what Bo suggested in the hint","Use one scale per score"],
+ "dont": ["Use for more or fewer than 5 options"],
+ "t": ["Layout: Vertical, item spacing: spacing-8","Track: Surface/primary, radius-8, padding spacing-8","Active Tab: Surface/raised, Elevation/shadow-1"]
+}
+}

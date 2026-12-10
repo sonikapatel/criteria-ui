@@ -1,0 +1,394 @@
+{
+"72:729": {
+ "s": "End-of-check-in card where Bo shows suggested scores (mood, progress, support needed), explains why, and asks the person to confirm.",
+ "v": [["State=Review","Shows Looks right (Primary) and Adjust scores (Secondary)."],["State=Confirmed","Replaces actions with the confirmed note."]],
+ "a": [["Section Header","Section Header, Size=Small."],["Scores","Three Metric Tiles (Up / Down / Neutral). Item spacing: spacing-12."],["Why these scores","Text/primary explanation tied to the person's answers."],["Actions","Primary + Secondary Button, md. Item spacing: spacing-12."]],
+ "do": ["Explain every score in plain language","Route Adjust scores to Score Adjust Card"],
+ "dont": ["Show scores without the Why text","Mark Confirmed before the person confirms"],
+ "t": ["Layout: Vertical, item spacing: spacing-16","Padding: spacing-24","Radius: radius-16","Fill: Surface/page, Stroke: Border/subtle, Stroke/stroke-thin"]
+},
+"72:808": {
+ "s": "Lets someone change Bo's suggested check-in scores before saving. Contains Score Scale instances, a note, and Save / Cancel actions.",
+ "v": [],
+ "a": [["Section Header","Section Header, Size=Small."],["Score Scales","One Score Scale per score (Mood, Progress)."],["Note","Text/primary context."],["Actions","Save (Primary) + Cancel (Ghost), md. Item spacing: spacing-12."]],
+ "do": ["Pre-select Bo's suggested value in each Score Scale","Return to Score Summary Card on Save or Cancel"],
+ "dont": ["Save automatically on every change"],
+ "t": ["Layout: Vertical, item spacing: spacing-16","Padding: spacing-24","Radius: radius-16","Fill: Surface/page, Stroke: Border/subtle"]
+},
+"30:66": {
+ "s": "Colored dot plus label for goal and person status. Label text follows the Status variant; hide it for a dot-only indicator.",
+ "v": [["Status=On track","Progressing as planned (success color)."],["Status=Completed","Goal is done."],["Status=At risk","Trending behind but still recoverable."],["Status=Off track","Already behind; needs intervention."],["Status=In progress","Work has started, no risk signal yet."],["Status=Not started","No progress yet."]],
+ "a": [["Dot","Ellipse, Icon/{status} fill (e.g. Icon/success)."],["Label","Text/{status} (e.g. Text/success). Optional."]],
+ "do": ["Use At risk early so it can be recovered; escalate to Off track once behind","Keep the label visible unless space is very tight"],
+ "dont": ["Rely on the dot alone without a tooltip or nearby text","Rename statuses per screen"],
+ "t": ["Layout: Horizontal, item spacing: spacing-8","Dot: Icon/{status}, Label: Text/{status}"]
+},
+"30:68": {
+ "s": "Bordered content card for Next week's Goals, Energy Levels, Overall Motivators and Strengths Observed. Resize to 1200 (full) or 588 (half).",
+ "v": [],
+ "a": [["Title","Text/secondary."],["Body","Text/primary."],["Overline","Optional uppercase label, Text/tertiary."],["Footer","Optional detail (Text/primary) + link (Text/action)."],["Content slot","Optional Surface/primary area (radius-8) for charts or custom content."]],
+ "do": ["Use 1200 or 588 widths to stay on the grid","Use the content slot for charts instead of detaching"],
+ "dont": ["Nest Section Cards inside each other"],
+ "t": ["Layout: Vertical, item spacing: spacing-8","Padding: spacing-16","Radius: radius-12","Fill: Surface/page, Stroke: Border/subtle, Stroke/stroke-thin","Link: Text/action"]
+},
+"30:99": {
+ "s": "Goal entry in Goals Tracking. Swap the nested Status Label variant. Selected shows a Border/action outline while its details are open.",
+ "v": [["State=Default","Fill: Surface/primary."],["State=Hover","Fill: Surface/secondary."],["State=Selected","Fill: Surface/page, stroke: Border/action."]],
+ "a": [["Goal","Goal name, Text/secondary."],["Meta","Status Label + date (Text/secondary). Item spacing: spacing-4."]],
+ "do": ["Use three across inside Goals Tracking Card","Select only one tile at a time"],
+ "dont": ["Write long goal names; keep to one line"],
+ "t": ["Layout: Vertical, item spacing: spacing-16","Padding: spacing-24","Radius: radius-8","Selected stroke: Border/action"]
+},
+"30:113": {
+ "s": "Team KPI tile, 3 grid columns (282px). Trend colors: Neutral, Up (success), Down (error).",
+ "v": [["Trend=Neutral","No change; trend text Text/secondary."],["Trend=Up","Positive change in success color."],["Trend=Down","Negative change in error color."]],
+ "a": [["Metric","Label, Text/primary."],["Value","Large value, Text/primary."],["Trend","Change description."]],
+ "do": ["Use four across on the 12-column grid","Always state the comparison period"],
+ "dont": ["Use Up/Down colors for anything other than direction of change"],
+ "t": ["Layout: Vertical, item spacing: spacing-16","Padding: spacing-16","Radius: radius-16","Fill: Surface/page, Effect: Elevation/shadow-4"]
+},
+"30:115": {
+ "s": "Hover or selection tooltip for charts (e.g. Energy Levels). Raised surface with Elevation/shadow-3.",
+ "v": [],
+ "a": [["Title","Data point label, Text/primary."],["Subtitle","Insight, Text/tertiary."],["Body","Explanation, Text/primary."],["Action","Optional Secondary Button, sm."]],
+ "do": ["Anchor to the highlighted data point","Keep body to 2–3 lines"],
+ "dont": ["Use as a general popover or modal"],
+ "t": ["Layout: Vertical, item spacing: spacing-4","Padding: spacing-16","Radius: radius-8","Fill: Surface/raised, Effect: Elevation/shadow-3"]
+},
+"31:59": {
+ "s": "40px tinted icon container for setup steps and panels.",
+ "v": [["Tone=Info","Fill: Surface/info."],["Tone=Success","Fill: Surface/success."],["Tone=Error","Fill: Surface/error."],["Tone=Warning","Fill: Surface/warning."]],
+ "a": [["Container","40 × 40, radius-8, padding spacing-10."],["Icon","Swappable Icon, Size=20."]],
+ "do": ["Use a distinct tone per setup step for scanability"],
+ "dont": ["Make it clickable; it is decorative"],
+ "t": ["Size: 40 × 40","Padding: spacing-10","Radius: radius-8","Fill: Surface/{tone}"]
+},
+"31:85": {
+ "s": "Setup completion ring: Surface/secondary track with an Icon/action progress segment, plus an optional label.",
+ "v": [["Progress=0 / 25 / 50 / 75 / 100","Progress segment length."]],
+ "a": [["Ring","Track (Surface/secondary) + progress arc (Icon/action)."],["Label","\"0% complete\", Text/secondary. Optional."]],
+ "do": ["Round to the nearest variant","Show the label when the ring stands alone"],
+ "dont": ["Use for loading or indeterminate progress"],
+ "t": ["Layout: Horizontal, item spacing: spacing-8","Track: Surface/secondary, Progress: Icon/action"]
+},
+"31:99": {
+ "s": "Right-hand progress for a setup step: count, time or status, and a ring or check.",
+ "v": [["Type=Incomplete","Count + time estimate, empty indicator (Border/primary, Stroke/stroke-medium)."],["Type=Complete","Shows a check in the indicator."]],
+ "a": [["Count","\"1 of 3 complete\", Text/secondary."],["Detail","Time or status, Text/tertiary."],["Indicator","Circle, radius-full."]],
+ "do": ["Use inside Setup Accordion"],
+ "dont": ["Use outside setup flows"],
+ "t": ["Layout: Horizontal, item spacing: spacing-12","Indicator stroke: Border/primary, Stroke/stroke-medium"]
+},
+"31:101": {
+ "s": "Icon plus short benefit label, used three-up inside Info Panel.",
+ "v": [],
+ "a": [["Icon","Swappable Icon, Size=20."],["Label","Text/primary."]],
+ "do": ["Keep labels to 2–4 words"],
+ "dont": ["Use as a list of actions"],
+ "t": ["Layout: Horizontal, item spacing: spacing-12","Label: Text/primary"]
+},
+"31:106": {
+ "s": "Explainer block inside an expanded setup step: an intro sentence plus three Icon Label Items.",
+ "v": [],
+ "a": [["Intro","Text/primary."],["Items","Three Icon Label Items. Item spacing: spacing-16."]],
+ "do": ["Use inside Setup Accordion (Expanded)"],
+ "dont": ["Add more than three items"],
+ "t": ["Layout: Vertical, item spacing: spacing-12","Padding: spacing-16","Radius: radius-12","Fill: Surface/primary"]
+},
+"32:187": {
+ "s": "Expandable setup step, 8 grid columns (792). Collapsed shows chevron, Icon Box, title/subtitle and Step Status. Expanded adds description, Info Panel and actions.",
+ "v": [["Open=Collapsed","Trigger row only."],["Open=Expanded","Adds description, Info Panel and actions."],["Progress=Incomplete / Complete","Drives the nested Step Status."]],
+ "a": [["Trigger","Chevron + Icon Box + title/subtitle + Step Status. Item spacing: spacing-16."],["Title","Text/primary; subtitle Text/tertiary."],["Step Status","Step Status instance."]],
+ "do": ["Swap the Icon Box tone per step","Expand one step at a time"],
+ "dont": ["Mark Complete until the step is saved"],
+ "t": ["Layout: Vertical, item spacing: spacing-16","Padding: spacing-24","Radius: radius-16","Fill: Surface/page, Stroke: Border/subtle, Stroke/stroke-thin"]
+},
+"32:245": {
+ "s": "Right-rail setup summary, 4 grid columns (384). Ready=No keeps Launch disabled until all steps are complete.",
+ "v": [["Ready=No","Launch button Disabled; Warning Icon Box."],["Ready=Yes","Launch button enabled."]],
+ "a": [["Header","Icon Box + title + Progress Ring."],["Rows","Step name (Text/primary) + value (Text/secondary)."],["Button","Primary Button, md (Launch)."]],
+ "do": ["Pair with Setup Accordions on the left","Use — for steps not yet set"],
+ "dont": ["Enable Launch before every step is complete"],
+ "t": ["Layout: Vertical, item spacing: spacing-16","Padding: spacing-16","Radius: radius-16","Fill: Surface/page, Stroke: Border/subtle"]
+},
+"32:287": {
+ "s": "Selectable method card for \"How would you like to set up your organization?\" (HRIS Integration, Manual Entry, CSV Upload). Use three in a row inside the 960 wizard.",
+ "v": [["State=Default","Fill: Surface/page, stroke: Border/subtle."],["State=Hover","Fill: Surface/action-hover-light, stroke: Border/action."],["State=Selected","Fill: Surface/action-hover-light, stroke: Border/action."]],
+ "a": [["Header","Title (Text/primary) + Icon (Size=16)."],["Description","Text/secondary."],["Button","Primary Button, sm. Starts that setup method."]],
+ "do": ["Make the whole card clickable to select it","Use the inner button to start the selected method","Allow only one Selected card"],
+ "dont": ["Rely on the button alone for selection","Use more than three options in a row"],
+ "t": ["Layout: Vertical, item spacing: spacing-12","Padding: spacing-16","Radius: radius-12","Stroke: Border/subtle → Border/action, Stroke/stroke-thin"]
+},
+"32:297": {
+ "s": "Top-of-modal progress line for the setup wizard. 4px track on Surface/secondary with a Surface/action fill. Stretch to the modal width.",
+ "v": [["Step=1 of 4 … 4 of 4","Fill length matches the step."]],
+ "a": [["Track","Surface/secondary, height spacing-4."],["Fill","Surface/action."]],
+ "do": ["Place at the very top of Wizard Header or the modal"],
+ "dont": ["Use for non-step progress"],
+ "t": ["Height: spacing-4 (4px)","Track: Surface/secondary, Fill: Surface/action"]
+},
+"32:329": {
+ "s": "Sticky footer for setup wizard steps: Back (Ghost) and Continue (Primary). Use Continue disabled until the step is valid.",
+ "v": [["State=Default","Continue enabled."],["State=Continue disabled","Continue in Disabled state."]],
+ "a": [["Back","Ghost Button, md. Optional."],["Continue","Primary Button, md."]],
+ "do": ["Keep pinned to the bottom of the wizard","Hide Back on the first step"],
+ "dont": ["Add more than two actions"],
+ "t": ["Padding: spacing-24 / spacing-16","Fill: Surface/page, Top stroke: Border/subtle, Stroke/stroke-thin"]
+},
+"42:368": {
+ "s": "Carousel position indicator for three steps.",
+ "v": [["Active=1 / 2 / 3","Active dot uses Icon/action; others Border/secondary."]],
+ "a": [["Dots","Three ellipses. Item spacing: spacing-8."]],
+ "do": ["Use with Learn More Modal and Mantra Card"],
+ "dont": ["Use for more than three steps"],
+ "t": ["Layout: Horizontal, item spacing: spacing-8","Active: Icon/action, Inactive: Border/secondary"]
+},
+"42:369": {
+ "s": "Customer quote with attribution, used in marketing modals.",
+ "v": [],
+ "a": [["Quote row","Quote icon (Size=20) + quote text (Text/primary)."],["Attribution","Text/secondary."]],
+ "do": ["Use real, approved quotes"],
+ "dont": ["Use more than one per modal step"],
+ "t": ["Layout: Vertical, item spacing: spacing-8","Attribution: Text/secondary"]
+},
+"42:375": {
+ "s": "Personalized page greeting with a Bo avatar.",
+ "v": [],
+ "a": [["Avatar","Circle, Surface/secondary, Icon Size=24. Optional."],["Title","Text/primary."],["Subtitle","Text/secondary."]],
+ "do": ["Use the person's first name","Use once at the top of the home page"],
+ "dont": ["Use as a section heading"],
+ "t": ["Layout: Horizontal, item spacing: spacing-24","Text gap: spacing-4"]
+},
+"42:382": {
+ "s": "Current coaching focus with a primary call to action. Pairs with Mantra Card (8 + 4 columns).",
+ "v": [],
+ "a": [["Header","Icon circle + title + optional menu Icon Button (Ghost)."],["Body","Text/primary."],["Button","Primary Button, md. Optional."]],
+ "do": ["Keep the body to a few sentences"],
+ "dont": ["Show more than one Focus Card per page"],
+ "t": ["Layout: Vertical, item spacing: spacing-16","Padding: spacing-24","Radius: radius-16","Fill: Surface/page, Stroke: Border/subtle"]
+},
+"42:400": {
+ "s": "Rotating daily mantra; pairs with Focus Card (8 + 4 columns).",
+ "v": [],
+ "a": [["Header","Icon circle + title."],["Mantra","Quoted text, Text/primary."],["Pager","Page Dots. Optional."]],
+ "do": ["Keep mantras to one or two lines"],
+ "dont": ["Add actions to the card"],
+ "t": ["Layout: Vertical, item spacing: spacing-16","Padding: spacing-24","Radius: radius-16","Fill: Surface/page, Stroke: Border/subtle"]
+},
+"42:456": {
+ "s": "Feature promotion banner. Employee shows a single Learn more; Manager shows Book demo plus Learn more.",
+ "v": [["Audience=Employee","One Secondary Button (Learn more)."],["Audience=Manager","Book demo + Learn more."]],
+ "a": [["Content","Overline + Badge, title, body, actions."],["Illustration","Surface/secondary, radius-16. Optional."]],
+ "do": ["Open Learn More Modal from Learn more","Show one banner per page at most"],
+ "dont": ["Use for system alerts or errors"],
+ "t": ["Layout: Horizontal, item spacing: spacing-32","Padding: spacing-32","Radius: radius-16","Fill: Surface/info"]
+},
+"42:574": {
+ "s": "Three-step marketing carousel opened from Promo Banner Learn more. 1200 wide = grid container.",
+ "v": [["Step=1 / 2 / 3","Content and Page Dots advance; Back appears after step 1."]],
+ "a": [["Header","Title + close Icon Button (Ghost)."],["Body","Illustration + content (heading, bullets, Testimonial Quote). Gap: spacing-48."],["Footer","Back, Page Dots, actions."]],
+ "do": ["Place over Overlay","Let close and Esc dismiss the modal"],
+ "dont": ["Add more than three steps"],
+ "t": ["Layout: Vertical, item spacing: spacing-24","Padding: spacing-24","Radius: radius-16","Fill: Surface/page"]
+},
+"50:434": {
+ "s": "Multi-series line chart (up to 3 series). Plot scales with width; colors from Chart/series-1…3.",
+ "v": [],
+ "a": [["Legend","Legend items: dot (Chart/series-n) + label (Text/secondary)."],["Plot","Gridlines (Chart/gridline), axis (Chart/axis), series lines."],["X axis","Four labels, Text/secondary."]],
+ "do": ["Hide unused series and their legend items","Wrap in Chart Card"],
+ "dont": ["Show more than three series","Recolor series outside Chart/* tokens"],
+ "t": ["Layout: Vertical, item spacing: spacing-12","Series: Chart/series-1, 2, 3","Gridline: Chart/gridline, Axis: Chart/axis"]
+},
+"50:459": {
+ "s": "Single-series area chart with an optional highlighted point and Chart Tooltip.",
+ "v": [],
+ "a": [["Plot","Gridlines, axis, area (Chart/area-fill), line (Chart/series-soft)."],["Data point","Chart/series-1. Optional."],["Chart Tooltip","Optional."],["X axis","Four labels, Text/secondary."]],
+ "do": ["Show the tooltip only on the selected point","Wrap in Chart Card"],
+ "dont": ["Plot more than one series; use Line Chart"],
+ "t": ["Layout: Vertical, item spacing: spacing-12","Area: Chart/area-fill, Line: Chart/series-soft","Point: Chart/series-1"]
+},
+"50:487": {
+ "s": "Compact trend chart for cards. Up = Chart/positive, Down = Chart/negative.",
+ "v": [["Trend=Up","Chart/positive line + positive fill."],["Trend=Down","Chart/negative line + negative fill."]],
+ "a": [["Area","Chart/{trend}-fill."],["Line","Chart/{trend}."]],
+ "do": ["Use inside cards such as Person Status Card"],
+ "dont": ["Add axes or labels; use Line Chart instead"],
+ "t": ["Size: 336 × 64","Up: Chart/positive, Down: Chart/negative"]
+},
+"50:514": {
+ "s": "Team member engagement summary with a trend sparkline. 384 wide = 4 grid columns.",
+ "v": [["Status=On track","Status title in Text/success, Sparkline Up."],["Status=Not achieving","Status title reads Not achieving, Sparkline Down."]],
+ "a": [["Header","Avatar (Surface/info, Text/info initials) + name."],["Status title","Status text."],["Description","Text/secondary."],["Sparkline","Sparkline instance."],["Footer","Duration + sentiment, Text/tertiary."]],
+ "do": ["Use three across on the grid"],
+ "dont": ["Show sensitive check-in details in the description"],
+ "t": ["Layout: Vertical, item spacing: spacing-12","Padding: spacing-24","Radius: radius-16","Fill: Surface/page, Stroke: Border/subtle"]
+},
+"50:572": {
+ "s": "Card wrapper for Line Chart or Area Chart, with an optional written summary.",
+ "v": [["Type=Line","Contains Line Chart."],["Type=Area","Contains Area Chart."]],
+ "a": [["Header","Title + right side (meta, Ghost Button, Tab Bar)."],["Chart","Line or Area Chart instance."],["Summary","Overline (Text/secondary) + body (Text/primary). Optional."]],
+ "do": ["Write the summary as the takeaway, not a data readout"],
+ "dont": ["Place two charts in one card"],
+ "t": ["Layout: Vertical, item spacing: spacing-16","Padding: spacing-24","Radius: radius-16","Fill: Surface/page, Stroke: Border/subtle"]
+},
+"52:515": {
+ "s": "Page-level title with optional overline, description and action. Large = H1, Medium = H2.",
+ "v": [["Size=Large","H1 page title."],["Size=Medium","H2 sub-page title."]],
+ "a": [["Overline","Text/tertiary. Optional."],["Title","Text/primary."],["Subtitle","Text/secondary. Optional."],["Button","Secondary Button, md. Optional."]],
+ "do": ["Use one Large header per page"],
+ "dont": ["Use inside cards; use Section Header"],
+ "t": ["Layout: Horizontal, item spacing: spacing-24","Text gap: spacing-4"]
+},
+"52:558": {
+ "s": "Card or section heading with an optional tag, meta text, Ghost action or Tab Bar on the right.",
+ "v": [["Size=Small","Inside cards."],["Size=Large","Page sections."]],
+ "a": [["Left","Title (Text/primary) + optional Tag."],["Right","Optional meta (Text/secondary), Ghost Button, Tab Bar."]],
+ "do": ["Show only one right-side element at a time"],
+ "dont": ["Use for page titles; use Page Header"],
+ "t": ["Layout: Horizontal, item spacing: spacing-16","Left/Right gap: spacing-12"]
+},
+"52:559": {
+ "s": "Report header showing name, role, promotion note and Status Label.",
+ "v": [],
+ "a": [["Name row","Name (Text/primary) + role (Text/secondary)."],["Status row","Detail (Text/secondary) + Status Label."]],
+ "do": ["Use at the top of a person's report page"],
+ "dont": ["Use for the signed-in user's own greeting; use Greeting Header"],
+ "t": ["Layout: Vertical, item spacing: spacing-4"]
+},
+"52:568": {
+ "s": "Career path header with three Goal Tiles, 4 columns each.",
+ "v": [],
+ "a": [["Section Header","Section Header, Size=Small."],["Goal tiles","Three Goal Tiles. Item spacing: spacing-24."]],
+ "do": ["Keep exactly three tiles"],
+ "dont": ["Mix other card types into the row"],
+ "t": ["Layout: Vertical, item spacing: spacing-16","Padding: spacing-24","Radius: radius-16","Fill: Surface/page, Stroke: Border/subtle"]
+},
+"52:621": {
+ "s": "Separates topics inside a chat thread.",
+ "v": [],
+ "a": [["Rules","Two Border/subtle lines."],["Badge","Neutral Badge, sm, with the topic or date."]],
+ "do": ["Use between topics or days in a thread"],
+ "dont": ["Use between every message"],
+ "t": ["Layout: Horizontal, item spacing: spacing-12","Rule: Border/subtle"]
+},
+"52:626": {
+ "s": "Suggested replies under a bot message (up to 3). Tapping one sends it right away as a User Chat Message.",
+ "v": [],
+ "a": [["Replies","Up to three Secondary Pill Buttons, sm. Item spacing: spacing-8."]],
+ "do": ["Remove the chips once one is sent","Keep replies short and distinct"],
+ "dont": ["Show more than three replies","Use for actions that need confirmation"],
+ "t": ["Layout: Horizontal, item spacing: spacing-8","Buttons: Secondary, sm, Pill"]
+},
+"52:647": {
+ "s": "System note at the end of a thread.",
+ "v": [],
+ "a": [["Note","Centered Text/tertiary."]],
+ "do": ["Use for status at the end of a thread"],
+ "dont": ["Use for bot replies; use Chat Message"],
+ "t": ["Text: Text/tertiary","Width: 728"]
+},
+"52:657": {
+ "s": "Search input with a leading icon.",
+ "v": [["State=Default","Stroke: Border/secondary."],["State=Focus","Stroke: Border/focus."]],
+ "a": [["Icon","Search Icon, Size=16."],["Placeholder","Text/tertiary."]],
+ "do": ["Say what can be searched in the placeholder"],
+ "dont": ["Use as a general text input"],
+ "t": ["Layout: Horizontal, item spacing: spacing-8","Padding: spacing-10 × spacing-12","Radius: radius-8","Stroke: Border/secondary → Border/focus, Stroke/stroke-thin"]
+},
+"52:658": {
+ "s": "Recipients table header (Role · User · Check-In Chat · Team).",
+ "v": [],
+ "a": [["Columns","Four header cells, Text/primary."]],
+ "do": ["Match column widths to Recipient Row"],
+ "dont": ["Use without Recipient Rows below"],
+ "t": ["Layout: Horizontal, item spacing: spacing-16","Padding: spacing-8 × spacing-12","Bottom stroke: Border/secondary, Stroke/stroke-thin"]
+},
+"52:667": {
+ "s": "One recipient in the recipients table. Enabled turns Weekly Check-ins on or off for that employee; the Check-In Chat icon reflects it.",
+ "v": [],
+ "a": [["Role","Role Icon, Size=16."],["User","Name (Text/primary) + title (Text/tertiary)."],["Check-In Chat","Icon showing whether check-ins are on."],["Team","Team count, Text/action."]],
+ "do": ["Keep column widths aligned with Table Header Row","Drop the bottom stroke on the last row"],
+ "dont": ["Use Enabled for row selection"],
+ "t": ["Layout: Horizontal, item spacing: spacing-16","Padding: spacing-8 × spacing-12","Bottom stroke: Border/subtle, Stroke/stroke-thin"]
+},
+"52:679": {
+ "s": "Table pagination with page buttons and a summary.",
+ "v": [],
+ "a": [["Pages","Prev/next Ghost Icon Buttons, current page Primary Button, other pages Ghost. Item spacing: spacing-8."],["Meta","Text/secondary summary."]],
+ "do": ["Mark the current page as Primary"],
+ "dont": ["Show pagination for a single page"],
+ "t": ["Pages gap: spacing-8","Meta: Text/secondary"]
+},
+"52:710": {
+ "s": "Full-width header for setup wizards.",
+ "v": [],
+ "a": [["Header row","Icon Box + title/subtitle + close Icon Button (Ghost). Padding: spacing-24."],["Step Progress","Step Progress instance."]],
+ "do": ["Update Step Progress per step"],
+ "dont": ["Remove the close control"],
+ "t": ["Layout: Vertical, item spacing: spacing-16","Fill: Surface/page, Bottom stroke: Border/subtle"]
+},
+"52:720": {
+ "s": "Selected-recipient total with a progress ring.",
+ "v": [],
+ "a": [["Progress Ring","Share of users selected."],["Text","Count (Text/primary) + percent (Text/secondary)."],["Button","Ghost Button, md."]],
+ "do": ["Update the count live as selection changes"],
+ "dont": ["Use outside the recipient step"],
+ "t": ["Layout: Horizontal, item spacing: spacing-16","Padding: spacing-16","Radius: radius-12","Fill: Surface/info"]
+},
+"52:735": {
+ "s": "Setting with a description and a select-style action. The button opens a picker modal; the result shows in a Selection Panel.",
+ "v": [],
+ "a": [["Text","Title (Text/primary) + body (Text/secondary)."],["Button","Secondary Button, sm. Opens the picker."]],
+ "do": ["Show current choices in a Selection Panel below"],
+ "dont": ["Use for on/off settings"],
+ "t": ["Layout: Horizontal, item spacing: spacing-24","Text gap: spacing-4"]
+},
+"52:747": {
+ "s": "Read-only group of selected items shown as Neutral Tags. Changes are made through the Setting Row picker.",
+ "v": [],
+ "a": [["Heading","Text/primary."],["Tags","Neutral Tags. Item spacing: spacing-8."]],
+ "do": ["Pair with the Setting Row that edits it"],
+ "dont": ["Make tags removable here"],
+ "t": ["Layout: Vertical, item spacing: spacing-12","Padding: spacing-16","Radius: radius-12","Fill: Surface/secondary"]
+},
+"52:758": {
+ "s": "Column heading in the week board.",
+ "v": [],
+ "a": [["Date","Text/primary."],["Weekday","Text/secondary."]],
+ "do": ["Align to the column width"],
+ "dont": ["Use outside the week board"],
+ "t": ["Layout: Vertical, item spacing: spacing-4"]
+},
+"52:761": {
+ "s": "Completed project in Career History, with a sign-off Tag. The yellow fill is a brand accent, not a warning.",
+ "v": [],
+ "a": [["Thumbnail","Surface/page, radius-8. Optional."],["Title","Text/primary."],["Links","Text/secondary; second link optional."],["Tag","Neutral Tag (sign-off)."]],
+ "do": ["Keep the Surface/warning fill for all project cards"],
+ "dont": ["Read the yellow as a warning state"],
+ "t": ["Layout: Vertical, item spacing: spacing-8","Padding: spacing-16","Radius: radius-16","Fill: Surface/warning"]
+},
+"52:768": {
+ "s": "Empty day slot in the week board; resize the height to fill the column.",
+ "v": [],
+ "a": [["Icon","Size=24."],["Label","Text/primary."]],
+ "do": ["Fill the remaining column height"],
+ "dont": ["Use as a general empty state"],
+ "t": ["Layout: Vertical, item spacing: spacing-8","Padding: spacing-16","Radius: radius-16","Fill: Surface/info"]
+},
+"52:772": {
+ "s": "Modal scrim (Surface/inverse at 50%). Stretch to the screen.",
+ "v": [],
+ "a": [["Scrim","Full-screen Surface/inverse at 50% opacity."]],
+ "do": ["Place directly behind modals"],
+ "dont": ["Change the opacity per screen"],
+ "t": ["Fill: Surface/inverse, 50%","Size: 1728 × 1117"]
+},
+"52:773": {
+ "s": "1px horizontal rule.",
+ "v": [],
+ "a": [["Rule","1px, Border/subtle."]],
+ "do": ["Use to separate groups within a card or list"],
+ "dont": ["Use as a border around content"],
+ "t": ["Height: 1px","Fill: Border/subtle"]
+}
+}

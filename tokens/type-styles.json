@@ -1,0 +1,275 @@
+[
+  {
+    "className": "type-title-1",
+    "figma": "Title/Title-1/Regular",
+    "size": 72,
+    "weight": 400,
+    "token": "title-1"
+  },
+  {
+    "className": "type-title-1-medium",
+    "figma": "Title/Title-1/Medium",
+    "size": 72,
+    "weight": 500,
+    "token": "title-1"
+  },
+  {
+    "className": "type-title-1-bold",
+    "figma": "Title/Title-1/Bold",
+    "size": 72,
+    "weight": 700,
+    "token": "title-1"
+  },
+  {
+    "className": "type-title-2",
+    "figma": "Title/Title-2/Regular",
+    "size": 64,
+    "weight": 400,
+    "token": "title-2"
+  },
+  {
+    "className": "type-title-2-medium",
+    "figma": "Title/Title-2/Medium",
+    "size": 64,
+    "weight": 500,
+    "token": "title-2"
+  },
+  {
+    "className": "type-title-2-bold",
+    "figma": "Title/Title-2/Bold",
+    "size": 64,
+    "weight": 700,
+    "token": "title-2"
+  },
+  {
+    "className": "type-title-3",
+    "figma": "Title/Title-3/Regular",
+    "size": 56,
+    "weight": 400,
+    "token": "title-3"
+  },
+  {
+    "className": "type-title-3-medium",
+    "figma": "Title/Title-3/Medium",
+    "size": 56,
+    "weight": 500,
+    "token": "title-3"
+  },
+  {
+    "className": "type-title-3-bold",
+    "figma": "Title/Title-3/Bold",
+    "size": 56,
+    "weight": 700,
+    "token": "title-3"
+  },
+  {
+    "className": "type-heading-1-medium",
+    "figma": "Heading/Heading-1/Medium",
+    "size": 32,
+    "weight": 500,
+    "token": "heading-1"
+  },
+  {
+    "className": "type-heading-1-semibold",
+    "figma": "Heading/Heading-1/Semi Bold",
+    "size": 32,
+    "weight": 600,
+    "token": "heading-1"
+  },
+  {
+    "className": "type-heading-2-medium",
+    "figma": "Heading/Heading-2/Medium",
+    "size": 24,
+    "weight": 500,
+    "token": "heading-2"
+  },
+  {
+    "className": "type-heading-2-semibold",
+    "figma": "Heading/Heading-2/Semi Bold",
+    "size": 24,
+    "weight": 600,
+    "token": "heading-2"
+  },
+  {
+    "className": "type-heading-3-medium",
+    "figma": "Heading/Heading-3/Medium",
+    "size": 20,
+    "weight": 500,
+    "token": "heading-3"
+  },
+  {
+    "className": "type-heading-3-semibold",
+    "figma": "Heading/Heading-3/Semi Bold",
+    "size": 20,
+    "weight": 600,
+    "token": "heading-3"
+  },
+  {
+    "className": "type-body-1",
+    "figma": "Body/Body-1/Regular",
+    "size": 18,
+    "weight": 400,
+    "token": "body-1"
+  },
+  {
+    "className": "type-body-1-medium",
+    "figma": "Body/Body-1/Medium",
+    "size": 18,
+    "weight": 500,
+    "token": "body-1"
+  },
+  {
+    "className": "type-body-2",
+    "figma": "Body/Body-2/Regular",
+    "size": 16,
+    "weight": 400,
+    "token": "body-2"
+  },
+  {
+    "className": "type-body-2-medium",
+    "figma": "Body/Body-2/Medium",
+    "size": 16,
+    "weight": 500,
+    "token": "body-2"
+  },
+  {
+    "className": "type-body-3",
+    "figma": "Body/Body-3/Regular",
+    "size": 14,
+    "weight": 400,
+    "token": "body-3"
+  },
+  {
+    "className": "type-body-3-medium",
+    "figma": "Body/Body-3/Medium",
+    "size": 14,
+    "weight": 500,
+    "token": "body-3"
+  },
+  {
+    "className": "type-body-4",
+    "figma": "Body/Body-4/Regular",
+    "size": 12,
+    "weight": 400,
+    "token": "body-4"
+  },
+  {
+    "className": "type-body-4-medium",
+    "figma": "Body/Body-4/Medium",
+    "size": 12,
+    "weight": 500,
+    "token": "body-4"
+  },
+  {
+    "className": "type-label-1",
+    "figma": "Label/Label-1/Regular",
+    "size": 16,
+    "weight": 400,
+    "token": "label-1"
+  },
+  {
+    "className": "type-label-1-medium",
+    "figma": "Label/Label-1/Medium",
+    "size": 16,
+    "weight": 500,
+    "token": "label-1"
+  },
+  {
+    "className": "type-label-1-semibold",
+    "figma": "Label/Label-1/Semi Bold",
+    "size": 16,
+    "weight": 600,
+    "token": "label-1"
+  },
+  {
+    "className": "type-label-1-bold",
+    "figma": "Label/Label-1/Bold",
+    "size": 16,
+    "weight": 700,
+    "token": "label-1"
+  },
+  {
+    "className": "type-label-2",
+    "figma": "Label/Label-2/Regular",
+    "size": 14,
+    "weight": 400,
+    "token": "label-2"
+  },
+  {
+    "className": "type-label-2-medium",
+    "figma": "Label/Label-2/Medium",
+    "size": 14,
+    "weight": 500,
+    "token": "label-2"
+  },
+  {
+    "className": "type-label-2-semibold",
+    "figma": "Label/Label-2/Semi Bold",
+    "size": 14,
+    "weight": 600,
+    "token": "label-2"
+  },
+  {
+    "className": "type-label-2-bold",
+    "figma": "Label/Label-2/Bold",
+    "size": 14,
+    "weight": 700,
+    "token": "label-2"
+  },
+  {
+    "className": "type-label-3",
+    "figma": "Label/Label-3/Regular",
+    "size": 12,
+    "weight": 400,
+    "token": "label-3"
+  },
+  {
+    "className": "type-label-3-medium",
+    "figma": "Label/Label-3/Medium",
+    "size": 12,
+    "weight": 500,
+    "token": "label-3"
+  },
+  {
+    "className": "type-label-3-semibold",
+    "figma": "Label/Label-3/Semi Bold",
+    "size": 12,
+    "weight": 600,
+    "token": "label-3"
+  },
+  {
+    "className": "type-label-3-bold",
+    "figma": "Label/Label-3/Bold",
+    "size": 12,
+    "weight": 700,
+    "token": "label-3"
+  },
+  {
+    "className": "type-caption-1-medium",
+    "figma": "Caption/Caption-1/Medium",
+    "size": 10,
+    "weight": 500,
+    "token": "caption-1"
+  },
+  {
+    "className": "type-caption-1-semibold",
+    "figma": "Caption/Caption-1/Semi Bold",
+    "size": 10,
+    "weight": 600,
+    "token": "caption-1"
+  },
+  {
+    "className": "type-caption-2-medium",
+    "figma": "Caption/Caption-2/Medium",
+    "size": 8,
+    "weight": 500,
+    "token": "caption-2"
+  },
+  {
+    "className": "type-caption-2-semibold",
+    "figma": "Caption/Caption-2/Semi Bold",
+    "size": 8,
+    "weight": 600,
+    "token": "caption-2"
+  }
+]

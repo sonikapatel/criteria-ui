@@ -1,0 +1,313 @@
+/* GENERATED: one utility per Figma text style. */
+/* Title/Title-1/Regular */
+@utility type-title-1 {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-title-1-size);
+  line-height: var(--type-title-1-line-height);
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+/* Title/Title-1/Medium */
+@utility type-title-1-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-title-1-size);
+  line-height: var(--type-title-1-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Title/Title-1/Bold */
+@utility type-title-1-bold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-title-1-size);
+  line-height: var(--type-title-1-line-height);
+  font-weight: 700;
+  letter-spacing: 0em;
+}
+/* Title/Title-2/Regular */
+@utility type-title-2 {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-title-2-size);
+  line-height: var(--type-title-2-line-height);
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+/* Title/Title-2/Medium */
+@utility type-title-2-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-title-2-size);
+  line-height: var(--type-title-2-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Title/Title-2/Bold */
+@utility type-title-2-bold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-title-2-size);
+  line-height: var(--type-title-2-line-height);
+  font-weight: 700;
+  letter-spacing: 0em;
+}
+/* Title/Title-3/Regular */
+@utility type-title-3 {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-title-3-size);
+  line-height: var(--type-title-3-line-height);
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+/* Title/Title-3/Medium */
+@utility type-title-3-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-title-3-size);
+  line-height: var(--type-title-3-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Title/Title-3/Bold */
+@utility type-title-3-bold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-title-3-size);
+  line-height: var(--type-title-3-line-height);
+  font-weight: 700;
+  letter-spacing: 0em;
+}
+/* Heading/Heading-1/Medium */
+@utility type-heading-1-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-heading-1-size);
+  line-height: var(--type-heading-1-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Heading/Heading-1/Semi Bold */
+@utility type-heading-1-semibold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-heading-1-size);
+  line-height: var(--type-heading-1-line-height);
+  font-weight: 600;
+  letter-spacing: 0em;
+}
+/* Heading/Heading-2/Medium */
+@utility type-heading-2-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-heading-2-size);
+  line-height: var(--type-heading-2-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Heading/Heading-2/Semi Bold */
+@utility type-heading-2-semibold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-heading-2-size);
+  line-height: var(--type-heading-2-line-height);
+  font-weight: 600;
+  letter-spacing: 0em;
+}
+/* Heading/Heading-3/Medium */
+@utility type-heading-3-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-heading-3-size);
+  line-height: var(--type-heading-3-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Heading/Heading-3/Semi Bold */
+@utility type-heading-3-semibold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-heading-3-size);
+  line-height: var(--type-heading-3-line-height);
+  font-weight: 600;
+  letter-spacing: 0em;
+}
+/* Body/Body-1/Regular */
+@utility type-body-1 {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-body-1-size);
+  line-height: var(--type-body-1-line-height);
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+/* Body/Body-1/Medium */
+@utility type-body-1-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-body-1-size);
+  line-height: var(--type-body-1-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Body/Body-2/Regular */
+@utility type-body-2 {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-body-2-size);
+  line-height: var(--type-body-2-line-height);
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+/* Body/Body-2/Medium */
+@utility type-body-2-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-body-2-size);
+  line-height: var(--type-body-2-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Body/Body-3/Regular */
+@utility type-body-3 {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-body-3-size);
+  line-height: var(--type-body-3-line-height);
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+/* Body/Body-3/Medium */
+@utility type-body-3-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-body-3-size);
+  line-height: var(--type-body-3-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Body/Body-4/Regular */
+@utility type-body-4 {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-body-4-size);
+  line-height: var(--type-body-4-line-height);
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+/* Body/Body-4/Medium */
+@utility type-body-4-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-body-4-size);
+  line-height: var(--type-body-4-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Label/Label-1/Regular */
+@utility type-label-1 {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-label-1-size);
+  line-height: var(--type-label-1-line-height);
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+/* Label/Label-1/Medium */
+@utility type-label-1-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-label-1-size);
+  line-height: var(--type-label-1-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Label/Label-1/Semi Bold */
+@utility type-label-1-semibold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-label-1-size);
+  line-height: var(--type-label-1-line-height);
+  font-weight: 600;
+  letter-spacing: 0em;
+}
+/* Label/Label-1/Bold */
+@utility type-label-1-bold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-label-1-size);
+  line-height: var(--type-label-1-line-height);
+  font-weight: 700;
+  letter-spacing: 0em;
+}
+/* Label/Label-2/Regular */
+@utility type-label-2 {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-label-2-size);
+  line-height: var(--type-label-2-line-height);
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+/* Label/Label-2/Medium */
+@utility type-label-2-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-label-2-size);
+  line-height: var(--type-label-2-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Label/Label-2/Semi Bold */
+@utility type-label-2-semibold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-label-2-size);
+  line-height: var(--type-label-2-line-height);
+  font-weight: 600;
+  letter-spacing: 0em;
+}
+/* Label/Label-2/Bold */
+@utility type-label-2-bold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-label-2-size);
+  line-height: var(--type-label-2-line-height);
+  font-weight: 700;
+  letter-spacing: 0em;
+}
+/* Label/Label-3/Regular */
+@utility type-label-3 {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-label-3-size);
+  line-height: var(--type-label-3-line-height);
+  font-weight: 400;
+  letter-spacing: 0em;
+}
+/* Label/Label-3/Medium */
+@utility type-label-3-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-label-3-size);
+  line-height: var(--type-label-3-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Label/Label-3/Semi Bold */
+@utility type-label-3-semibold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-label-3-size);
+  line-height: var(--type-label-3-line-height);
+  font-weight: 600;
+  letter-spacing: 0em;
+}
+/* Label/Label-3/Bold */
+@utility type-label-3-bold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-label-3-size);
+  line-height: var(--type-label-3-line-height);
+  font-weight: 700;
+  letter-spacing: 0em;
+}
+/* Caption/Caption-1/Medium */
+@utility type-caption-1-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-caption-1-size);
+  line-height: var(--type-caption-1-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Caption/Caption-1/Semi Bold */
+@utility type-caption-1-semibold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-caption-1-size);
+  line-height: var(--type-caption-1-line-height);
+  font-weight: 600;
+  letter-spacing: 0em;
+}
+/* Caption/Caption-2/Medium */
+@utility type-caption-2-medium {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-caption-2-size);
+  line-height: var(--type-caption-2-line-height);
+  font-weight: 500;
+  letter-spacing: 0em;
+}
+/* Caption/Caption-2/Semi Bold */
+@utility type-caption-2-semibold {
+  font-family: var(--font-family-sans);
+  font-size: var(--type-caption-2-size);
+  line-height: var(--type-caption-2-line-height);
+  font-weight: 600;
+  letter-spacing: 0em;
+}
