@@ -4,7 +4,7 @@
 (file `uKAEbgZB4J49d3jKedh4T0`, page `41:44`, "Check-Ins New"). Figma is the source of truth:
 token names, component names, prop names and usage rules all come from it.
 
-> Status: being built. See PLAN.md for the build order. Sections marked *(filled in during build)* are completed as components land.
+> Status: all 65 Figma components are built, with stories, Code Connect templates and tests. `Screens/Organizational Health` in Storybook shows a full screen built from them.
 
 ## Stack
 Vite (library mode) · React 19 · TypeScript · Tailwind CSS 4 (`@theme` in CSS, no JS config) · shadcn/ui patterns on Radix (`radix-ui`) · Storybook 10 · Figma Code Connect · Font Awesome 6 Free Solid icons · Figtree font (bundled).
@@ -55,7 +55,43 @@ Outside these, work in long stretches and commit often. Never handle the owner's
 `npm run storybook` · `npm test` · `npm run typecheck` · `npm run lint` · `npm run build` · `npm run figma:parse` (checks Code Connect files offline; publishing is done by a person, never an agent)
 
 ## Component guide
-*(filled in during build: which component to use for which job)*
+Which component to use for which job. Names match Figma. Details, props and do's and don'ts are in `components.manifest.json` and each component's JSDoc.
+
+**Start every desktop screen with `AppShell`.** It holds `SideNavigation` and a centered 1200px column. Put the page's sections inside it, separated by `gap-24`.
+
+| Job | Use | Not |
+|---|---|---|
+| Page title | `PageHeader`; `GreetingHeader` for the home greeting | a raw `h1` |
+| Title of a section or card, with optional meta, tag, action or tabs | `SectionHeader` (`size="small"` inside cards) | hand-built header rows |
+| Any action | `Button`; `IconButton` for icon-only (always pass `label`) | `<button>` with custom classes |
+| Switch between views or ranges | `TabBar` with `Tab`s; pass it to `SectionHeader`'s or `ChartCard`'s `tabs` | Buttons styled as tabs |
+| Main navigation | `SideNavigation` (`NavItem` inside) | |
+| Status of a goal, person or step | `StatusLabel` (dot + text) | `Badge` |
+| Short highlighted label or count | `Badge`; `Tag` for removable or category labels | |
+| Icon in a tinted square | `IconBox` | `Icon` plus a div |
+| A plain card wrapper | `SectionCard` | divs with border classes |
+| One KPI with trend | `MetricTile` (row of up to 4) | |
+| Trend over time | `LineChart` (up to 3 series) or `AreaChart` (1 series), inside `ChartCard` | other chart libraries |
+| Tiny inline trend | `Sparkline` | |
+| Person at a glance | `PersonStatusCard`; `PersonHeader` at the top of a report | |
+| Goals | `GoalTile`; a row of them in `GoalsTrackingCard` | |
+| Home screen cards | `FocusCard` (one next action), `MantraCard` (quote of the week), `PromoBanner` (upsell) | |
+| Check-In chat | `ChatHeader`, `ChatMessage`, `ThreadNote`, `ThreadDivider`, `QuickReplies`, `ChatComposer`, `NoticeBar` (privacy), `SummaryCard` (end-of-chat summary) | |
+| Weekly scores | `ScoreSummaryCard` (Bo's suggestion), `ScoreAdjustCard` (edit), `ScoreScale` (one 1–5 picker) | radio inputs |
+| Setup / onboarding wizard | `WizardHeader`, `StepProgress`, `OptionCard`, `WizardFooter`, `PageDots` | |
+| Setup checklist | `SetupAccordion` per step, `SetupStatusPanel` for overall progress, `StepStatus`, `ProgressRing`, `InfoPanel` | |
+| Choosing recipients | `SearchField`, `TableHeaderRow` + `RecipientRow` (share `recipientColumns`), `Pagination`, `RecipientSummary`, `SelectionPanel` | `<table>` styled by hand |
+| Settings | `SettingRow` | |
+| Planning board | `DayHeader`, `ProjectCard`, `AddProjectSlot` | |
+| Icon plus text in a list | `IconLabelItem` | |
+| Customer quote | `TestimonialQuote` | |
+| Modal | `LearnMoreModal` pattern: Radix `Dialog` over `Overlay`, closes on Esc | custom fixed divs |
+| Separator | `Divider` | `border-t` on random elements |
+
+**Checklist before finishing a screen:**
+1. Every piece of UI is a library component, or only token classes arranged with flex or grid.
+2. No hex, px, arbitrary or Tailwind-default classes. Fixed widths that have no spacing token use inline `style={{ width: 232 }}`.
+3. Check it in Storybook in light and dark (Theme button).
 
 ## Adding or changing a component (the recipe every component follows)
 `src/components/button/` is the reference implementation. Copy its shape.
