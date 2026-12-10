@@ -35,6 +35,58 @@
       }
     },
     {
+      "name": "AppShell",
+      "import": "import { AppShell } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "28:267",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=28-267"
+      },
+      "storybook": "Layout/App Shell",
+      "summary": "1728 × 1117 desktop screen frame: Side Navigation plus a content area with the 12-column layout grid. Drop page content into the 1200px slot.",
+      "variants": [
+        {
+          "figma": "Nav=Collapsed",
+          "use": "64px rail. Matches the current screens (default)."
+        },
+        {
+          "figma": "Nav=Expanded",
+          "use": "224px nav with labels."
+        }
+      ],
+      "do": [
+        "Start every desktop screen from App Shell",
+        "Remove the dashed slot outline once content is placed",
+        "Keep content inside the 1200px slot"
+      ],
+      "dont": [
+        "Resize the frame away from 1728 × 1117 for desktop specs",
+        "Place content under the side navigation"
+      ],
+      "tokens": [
+        "Fill: Surface/page",
+        "Content padding: spacing-48 × spacing-24, gap spacing-24",
+        "Layout grid: Grid/Desktop 1728 · 12 col",
+        "Slot stroke: Border/action, Stroke/stroke-thin"
+      ],
+      "props": {
+        "nav": {
+          "type": "\"collapsed\" | \"expanded\"",
+          "required": false,
+          "description": "Figma `Nav`: side navigation mode. Collapsed is the default for desktop screens."
+        },
+        "navigation": {
+          "type": "Omit<SideNavigationProps, \"mode\">",
+          "required": false,
+          "description": "Props for the Side Navigation (items, current value, handlers)."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Page content, placed in the centered 1200px column."
+        }
+      }
+    },
+    {
       "name": "AreaChart",
       "import": "import { AreaChart } from \"@criteria/ui\";",
       "figma": {
@@ -266,6 +318,70 @@
           "type": "\"rounded\" | \"pill\" | null",
           "required": false,
           "description": "Figma `Shape`. Rounded for app chrome, Pill for chat."
+        }
+      }
+    },
+    {
+      "name": "ChartCard",
+      "import": "import { ChartCard } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "50:572",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=50-572"
+      },
+      "storybook": "Charts/Chart Card",
+      "summary": "Card wrapper for Line Chart or Area Chart, with an optional written summary.",
+      "variants": [
+        {
+          "figma": "Type=Line",
+          "use": "Contains Line Chart."
+        },
+        {
+          "figma": "Type=Area",
+          "use": "Contains Area Chart."
+        }
+      ],
+      "do": [
+        "Write the summary as the takeaway, not a data readout"
+      ],
+      "dont": [
+        "Place two charts in one card"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-16",
+        "Padding: spacing-24",
+        "Radius: radius-16",
+        "Fill: Surface/page, Stroke: Border/subtle"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`."
+        },
+        "tabs": {
+          "type": "TabBarProps",
+          "required": false,
+          "description": "Range switcher in the header (Figma's Tab Bar), e.g. Past 30 / 90 / 365 days."
+        },
+        "showSummary": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show summary`. Defaults to true when `summary` is set."
+        },
+        "summaryOverline": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Summary overline`, e.g. \"Over the past 4 weeks\"."
+        },
+        "summary": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Summary`: the takeaway, not a data readout."
+        },
+        "children": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Figma `Type`: put exactly one Line Chart or Area Chart here."
         }
       }
     },
@@ -1136,7 +1252,7 @@
           "description": "Figma `Count`. Show only for actionable items."
         },
         "mode": {
-          "type": "\"expanded\" | \"collapsed\"",
+          "type": "\"collapsed\" | \"expanded\"",
           "required": false,
           "description": "Figma `Mode`. Collapsed shows the icon only (label becomes the tooltip and accessible name)."
         },
@@ -2315,12 +2431,12 @@
       ],
       "props": {
         "mode": {
-          "type": "\"expanded\" | \"collapsed\"",
+          "type": "\"collapsed\" | \"expanded\"",
           "required": false,
           "description": "Figma `Mode`. Expanded is 224px with logo, product name and labels; Collapsed is 64px icons only."
         },
         "onModeChange": {
-          "type": "((mode: \"expanded\" | \"collapsed\") => void)",
+          "type": "((mode: \"collapsed\" | \"expanded\") => void)",
           "required": false,
           "description": "Called by the collapse/expand control. Without it, no control is shown."
         },

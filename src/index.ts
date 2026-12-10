@@ -2,9 +2,11 @@
 import "./styles/index.css";
 export { cn } from "./lib/utils";
 export * from "./components/add-project-slot";
+export * from "./components/app-shell";
 export * from "./components/area-chart";
 export * from "./components/badge";
 export * from "./components/button";
+export * from "./components/chart-card";
 export * from "./components/chart-tooltip";
 export * from "./components/chat-composer";
 export * from "./components/chat-message";
