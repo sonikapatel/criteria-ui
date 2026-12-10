@@ -2239,7 +2239,7 @@
         "nodeId": "72:664",
         "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=72-664"
       },
-      "storybook": "Check-ins/Score Scale",
+      "storybook": "Check-In/Score Scale",
       "summary": "Lets someone adjust a 1–5 check-in score Bo suggested. Built from Tab components. Use one per score inside Score Adjust Card.",
       "variants": [
         {

@@ -36,7 +36,7 @@ export function FocusCard({ title = "Your focus right now", body, icon = "snowfl
         {onMenu ? <IconButton variant="ghost" size="md" icon="ellipsis" label="More options" onClick={onMenu} /> : null}
       </div>
       {body ? <p className="text-text-primary type-body-1-regular">{body}</p> : null}
-      {(showAction ?? true) && actionLabel ? <div><Button label={actionLabel} onClick={onAction} /></div> : null}
+      {(showAction ?? true) && actionLabel ? <div><Button size="md" label={actionLabel} onClick={onAction} /></div> : null}
     </section>
   );
 }

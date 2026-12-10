@@ -32,7 +32,7 @@ export function MantraCard({ title = "Today’s mantra", mantra = "“Your tempe
         <h2 className="text-text-primary type-heading-3-semibold">{title}</h2>
       </div>
       <p className="text-text-primary type-body-1-regular">{mantra}</p>
-      {showPager ? <div className="flex justify-center"><PageDots active={page} count={pageCount} /></div> : null}
+      {showPager ? <div className="mt-auto flex justify-center"><PageDots active={page} count={pageCount} /></div> : null}
     </section>
   );
 }
