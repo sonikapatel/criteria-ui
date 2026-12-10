@@ -5,6 +5,36 @@
   "darkMode": "class=\"dark\" on <html>",
   "components": [
     {
+      "name": "AddProjectSlot",
+      "import": "import { AddProjectSlot } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:768",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-768"
+      },
+      "storybook": "Board/Add Project Slot",
+      "summary": "Empty day slot in the week board; resize the height to fill the column.",
+      "variants": [],
+      "do": [
+        "Fill the remaining column height"
+      ],
+      "dont": [
+        "Use as a general empty state"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-8",
+        "Padding: spacing-16",
+        "Radius: radius-16",
+        "Fill: Surface/info"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Label`."
+        }
+      }
+    },
+    {
       "name": "Badge",
       "import": "import { Badge } from \"@criteria/ui\";",
       "figma": {
@@ -240,6 +270,83 @@
       }
     },
     {
+      "name": "ChatMessage",
+      "import": "import { ChatMessage } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "29:53",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=29-53"
+      },
+      "storybook": "Chat/Chat Message",
+      "summary": "One turn in the check-in conversation. Bot messages are plain text across the 728 column; User messages are right-aligned bubbles on Surface/info, 656 wide. Text wraps.",
+      "variants": [
+        {
+          "figma": "Sender=Bot",
+          "use": "Plain text, Text/primary, full 728 width."
+        },
+        {
+          "figma": "Sender=User",
+          "use": "Right-aligned bubble on Surface/info, max 656 wide."
+        }
+      ],
+      "do": [
+        "Keep the 728 chat column width",
+        "Follow bot questions with Quick Replies when answers are predictable"
+      ],
+      "dont": [
+        "Put buttons inside a message; use Summary Card or Quick Replies",
+        "Change bubble color per user"
+      ],
+      "tokens": [
+        "Width: 728 (Bot), 656 max (User)",
+        "Text: Text/primary",
+        "User bubble fill: Surface/info"
+      ],
+      "props": {
+        "message": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Figma `Message`. Text wraps."
+        },
+        "sender": {
+          "type": "\"bot\" | \"user\"",
+          "required": false,
+          "description": "Figma `Sender`. Bot = plain text across the column; User = right-aligned bubble on Surface/info."
+        }
+      }
+    },
+    {
+      "name": "DayHeader",
+      "import": "import { DayHeader } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:758",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-758"
+      },
+      "storybook": "Board/Day Header",
+      "summary": "Column heading in the week board.",
+      "variants": [],
+      "do": [
+        "Align to the column width"
+      ],
+      "dont": [
+        "Use outside the week board"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-4"
+      ],
+      "props": {
+        "date": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Date`, e.g. \"Nov 10, 2025\"."
+        },
+        "weekday": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Weekday`, e.g. \"Monday\"."
+        }
+      }
+    },
+    {
       "name": "Divider",
       "import": "import { Divider } from \"@criteria/ui\";",
       "figma": {
@@ -260,6 +367,45 @@
         "Fill: Border/subtle"
       ],
       "props": {}
+    },
+    {
+      "name": "GreetingHeader",
+      "import": "import { GreetingHeader } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "42:375",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=42-375"
+      },
+      "storybook": "Layout/Greeting Header",
+      "summary": "Personalized page greeting with a Bo avatar.",
+      "variants": [],
+      "do": [
+        "Use the person's first name",
+        "Use once at the top of the home page"
+      ],
+      "dont": [
+        "Use as a section heading"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-24",
+        "Text gap: spacing-4"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`, e.g. \"Happy Monday, Medhaswi!\". Use the person's first name."
+        },
+        "subtitle": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Subtitle`."
+        },
+        "showAvatar": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show avatar`: the Bo avatar."
+        }
+      }
     },
     {
       "name": "Icon",
@@ -319,7 +465,7 @@
           "description": "Figma `Size`. Square size in px."
         },
         "color": {
-          "type": "\"success\" | \"warning\" | \"error\" | \"disabled\" | \"primary\" | \"secondary\" | \"inherit\" | \"tertiary\" | \"action\" | \"on-action\" | \"on-inverse\" | \"on-inverse-subtle\"",
+          "type": "\"disabled\" | \"success\" | \"warning\" | \"error\" | \"primary\" | \"secondary\" | \"inherit\" | \"tertiary\" | \"action\" | \"on-action\" | \"on-inverse\" | \"on-inverse-subtle\"",
           "required": false,
           "description": "Icon/* color token. Default `primary` (as in Figma); use `inherit` inside components that set the color."
         },
@@ -449,6 +595,39 @@
           "type": "\"primary\" | \"secondary\" | \"ghost\" | null",
           "required": false,
           "description": "Figma `Variant`."
+        }
+      }
+    },
+    {
+      "name": "IconLabelItem",
+      "import": "import { IconLabelItem } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "31:101",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=31-101"
+      },
+      "storybook": "Content/Icon Label Item",
+      "summary": "Icon plus short benefit label, used three-up inside Info Panel.",
+      "variants": [],
+      "do": [
+        "Keep labels to 2–4 words"
+      ],
+      "dont": [
+        "Use as a list of actions"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-12",
+        "Label: Text/primary"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Label`. Two to four words."
+        },
+        "icon": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Icon` (instance swap → Font Awesome icon name)."
         }
       }
     },
@@ -600,6 +779,87 @@
       }
     },
     {
+      "name": "OptionCard",
+      "import": "import { OptionCard } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "32:287",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=32-287"
+      },
+      "storybook": "Onboarding/Option Card",
+      "summary": "Selectable method card for \"How would you like to set up your organization?\" (HRIS Integration, Manual Entry, CSV Upload). Use three in a row inside the 960 wizard.",
+      "variants": [
+        {
+          "figma": "State=Default",
+          "use": "Fill: Surface/page, stroke: Border/subtle."
+        },
+        {
+          "figma": "State=Hover",
+          "use": "Fill: Surface/action-hover-light, stroke: Border/action."
+        },
+        {
+          "figma": "State=Selected",
+          "use": "Fill: Surface/action-hover-light, stroke: Border/action."
+        }
+      ],
+      "do": [
+        "Make the whole card clickable to select it",
+        "Use the inner button to start the selected method",
+        "Allow only one Selected card"
+      ],
+      "dont": [
+        "Rely on the button alone for selection",
+        "Use more than three options in a row"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-12",
+        "Padding: spacing-16",
+        "Radius: radius-12",
+        "Stroke: Border/subtle → Border/action, Stroke/stroke-thin"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`."
+        },
+        "description": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Description`."
+        },
+        "icon": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Icon` (instance swap → Font Awesome icon name)."
+        },
+        "selected": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `State=Selected`. Hover is a browser state."
+        },
+        "onSelect": {
+          "type": "(() => void)",
+          "required": false,
+          "description": "Called when the card is clicked or its radio is chosen."
+        },
+        "name": {
+          "type": "string",
+          "required": false,
+          "description": "Radio group name shared by the cards in one row."
+        },
+        "actionLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Inner button label. Defaults to \"Select\", or \"Selected\" when selected."
+        },
+        "onAction": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false,
+          "description": "The inner button starts the selected method."
+        }
+      }
+    },
+    {
       "name": "Overlay",
       "import": "import { Overlay } from \"@criteria/ui\";",
       "figma": {
@@ -620,6 +880,44 @@
         "Size: 1728 × 1117"
       ],
       "props": {}
+    },
+    {
+      "name": "PageDots",
+      "import": "import { PageDots } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "42:368",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=42-368"
+      },
+      "storybook": "Onboarding/Page Dots",
+      "summary": "Carousel position indicator for three steps.",
+      "variants": [
+        {
+          "figma": "Active=1 / 2 / 3",
+          "use": "Active dot uses Icon/action; others Border/secondary."
+        }
+      ],
+      "do": [
+        "Use with Learn More Modal and Mantra Card"
+      ],
+      "dont": [
+        "Use for more than three steps"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-8",
+        "Active: Icon/action, Inactive: Border/secondary"
+      ],
+      "props": {
+        "active": {
+          "type": "number",
+          "required": false,
+          "description": "Figma `Active`: the current step, starting at 1."
+        },
+        "count": {
+          "type": "number",
+          "required": false,
+          "description": "Number of dots. Figma uses 3."
+        }
+      }
     },
     {
       "name": "PageHeader",
@@ -742,6 +1040,135 @@
       }
     },
     {
+      "name": "QuickReplies",
+      "import": "import { QuickReplies } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:626",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-626"
+      },
+      "storybook": "Chat/Quick Replies",
+      "summary": "Suggested replies under a bot message (up to 3). Tapping one sends it right away as a User Chat Message.",
+      "variants": [],
+      "do": [
+        "Remove the chips once one is sent",
+        "Keep replies short and distinct"
+      ],
+      "dont": [
+        "Show more than three replies",
+        "Use for actions that need confirmation"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-8",
+        "Buttons: Secondary, sm, Pill"
+      ],
+      "props": {
+        "replies": {
+          "type": "string[]",
+          "required": false,
+          "description": "Up to three short replies. Figma `Show reply 3` = a third item in the list."
+        },
+        "onSelect": {
+          "type": "((reply: string) => void)",
+          "required": false,
+          "description": "Called with the chosen reply; send it as a User Chat Message and remove the chips."
+        }
+      }
+    },
+    {
+      "name": "RecipientRow",
+      "import": "import { RecipientRow } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:667",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-667"
+      },
+      "storybook": "Tables/Recipient Row",
+      "summary": "One recipient in the recipients table. Enabled turns Weekly Check-ins on or off for that employee; the Check-In Chat icon reflects it.",
+      "variants": [],
+      "do": [
+        "Keep column widths aligned with Table Header Row",
+        "Drop the bottom stroke on the last row"
+      ],
+      "dont": [
+        "Use Enabled for row selection"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-16",
+        "Padding: spacing-8 × spacing-12",
+        "Bottom stroke: Border/subtle, Stroke/stroke-thin"
+      ],
+      "props": {
+        "name": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Name`."
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`: job title."
+        },
+        "team": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Figma `Team`: team count or name, shown as a link color."
+        },
+        "enabled": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Enabled`: Weekly Check-ins on for this person. Shows the Check-In Chat check."
+        },
+        "roleIcon": {
+          "type": "string",
+          "required": false,
+          "description": "Role column icon. Figma shows \"user\"."
+        },
+        "roleLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Accessible name for the role icon, e.g. \"Manager\"."
+        }
+      }
+    },
+    {
+      "name": "SearchField",
+      "import": "import { SearchField } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:657",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-657"
+      },
+      "storybook": "Forms/Search Field",
+      "summary": "Search input with a leading icon.",
+      "variants": [
+        {
+          "figma": "State=Default",
+          "use": "Stroke: Border/secondary."
+        },
+        {
+          "figma": "State=Focus",
+          "use": "Stroke: Border/focus."
+        }
+      ],
+      "do": [
+        "Say what can be searched in the placeholder"
+      ],
+      "dont": [
+        "Use as a general text input"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-8",
+        "Padding: spacing-10 × spacing-12",
+        "Radius: radius-8",
+        "Stroke: Border/secondary → Border/focus, Stroke/stroke-thin"
+      ],
+      "props": {
+        "placeholder": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Placeholder`. Say what can be searched. Also the accessible name unless `aria-label` is set."
+        }
+      }
+    },
+    {
       "name": "SectionCard",
       "import": "import { SectionCard } from \"@criteria/ui\";",
       "figma": {
@@ -819,6 +1246,49 @@
           "type": "ReactNode",
           "required": false,
           "description": "Figma `Show content slot`: charts or custom content go in `children`."
+        }
+      }
+    },
+    {
+      "name": "SettingRow",
+      "import": "import { SettingRow } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:735",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-735"
+      },
+      "storybook": "Settings/Setting Row",
+      "summary": "Setting with a description and a select-style action. The button opens a picker modal; the result shows in a Selection Panel.",
+      "variants": [],
+      "do": [
+        "Show current choices in a Selection Panel below"
+      ],
+      "dont": [
+        "Use for on/off settings"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-24",
+        "Text gap: spacing-4"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`."
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Body`."
+        },
+        "actionLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Label of the select-style button, showing the current choice (e.g. \"No one\")."
+        },
+        "onAction": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false,
+          "description": "Opens the picker modal."
         }
       }
     },
@@ -926,6 +1396,44 @@
           "type": "boolean",
           "required": false,
           "description": "Figma `Show label`. When false only the dot shows; the text stays available to screen readers and as a tooltip."
+        }
+      }
+    },
+    {
+      "name": "StepProgress",
+      "import": "import { StepProgress } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "32:297",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=32-297"
+      },
+      "storybook": "Onboarding/Step Progress",
+      "summary": "Top-of-modal progress line for the setup wizard. 4px track on Surface/secondary with a Surface/action fill. Stretch to the modal width.",
+      "variants": [
+        {
+          "figma": "Step=1 of 4 … 4 of 4",
+          "use": "Fill length matches the step."
+        }
+      ],
+      "do": [
+        "Place at the very top of Wizard Header or the modal"
+      ],
+      "dont": [
+        "Use for non-step progress"
+      ],
+      "tokens": [
+        "Height: spacing-4 (4px)",
+        "Track: Surface/secondary, Fill: Surface/action"
+      ],
+      "props": {
+        "step": {
+          "type": "number",
+          "required": false,
+          "description": "Figma `Step` (\"1 of 4\" → 1)."
+        },
+        "total": {
+          "type": "number",
+          "required": false,
+          "description": "Number of steps. Figma shows 4."
         }
       }
     },
@@ -1081,6 +1589,35 @@
       }
     },
     {
+      "name": "TableHeaderRow",
+      "import": "import { TableHeaderRow } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:658",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-658"
+      },
+      "storybook": "Tables/Table Header Row",
+      "summary": "Recipients table header (Role · User · Check-In Chat · Team).",
+      "variants": [],
+      "do": [
+        "Match column widths to Recipient Row"
+      ],
+      "dont": [
+        "Use without Recipient Rows below"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-16",
+        "Padding: spacing-8 × spacing-12",
+        "Bottom stroke: Border/secondary, Stroke/stroke-thin"
+      ],
+      "props": {
+        "columns": {
+          "type": "string[]",
+          "required": false,
+          "description": "Figma `Column 1`–`Column 4`, as a list."
+        }
+      }
+    },
+    {
       "name": "Tag",
       "import": "import { Tag } from \"@criteria/ui\";",
       "figma": {
@@ -1139,6 +1676,126 @@
           "type": "\"info\" | \"neutral\" | \"success\" | \"warning\" | \"error\" | null",
           "required": false,
           "description": "Figma `Tone`. Use Neutral when the tag carries no status meaning."
+        }
+      }
+    },
+    {
+      "name": "TestimonialQuote",
+      "import": "import { TestimonialQuote } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "42:369",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=42-369"
+      },
+      "storybook": "Content/Testimonial Quote",
+      "summary": "Customer quote with attribution, used in marketing modals.",
+      "variants": [],
+      "do": [
+        "Use real, approved quotes"
+      ],
+      "dont": [
+        "Use more than one per modal step"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-8",
+        "Attribution: Text/secondary"
+      ],
+      "props": {
+        "quote": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Quote`. Use real, approved quotes."
+        },
+        "attribution": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Attribution`, e.g. \"Team Member — Criteria Corp\"."
+        }
+      }
+    },
+    {
+      "name": "ThreadNote",
+      "import": "import { ThreadNote } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:647",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-647"
+      },
+      "storybook": "Chat/Thread Note",
+      "summary": "System note at the end of a thread.",
+      "variants": [],
+      "do": [
+        "Use for status at the end of a thread"
+      ],
+      "dont": [
+        "Use for bot replies; use Chat Message"
+      ],
+      "tokens": [
+        "Text: Text/tertiary",
+        "Width: 728"
+      ],
+      "props": {
+        "text": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Figma `Text`."
+        }
+      }
+    },
+    {
+      "name": "WizardFooter",
+      "import": "import { WizardFooter } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "32:329",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=32-329"
+      },
+      "storybook": "Onboarding/Wizard Footer",
+      "summary": "Sticky footer for setup wizard steps: Back (Ghost) and Continue (Primary). Use Continue disabled until the step is valid.",
+      "variants": [
+        {
+          "figma": "State=Default",
+          "use": "Continue enabled."
+        },
+        {
+          "figma": "State=Continue disabled",
+          "use": "Continue in Disabled state."
+        }
+      ],
+      "do": [
+        "Keep pinned to the bottom of the wizard",
+        "Hide Back on the first step"
+      ],
+      "dont": [
+        "Add more than two actions"
+      ],
+      "tokens": [
+        "Padding: spacing-24 / spacing-16",
+        "Fill: Surface/page, Top stroke: Border/subtle, Stroke/stroke-thin"
+      ],
+      "props": {
+        "showBack": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show back`. Hide on the first step."
+        },
+        "continueDisabled": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `State=Continue disabled`: keep Continue disabled until the step is valid."
+        },
+        "backLabel": {
+          "type": "string",
+          "required": false
+        },
+        "continueLabel": {
+          "type": "string",
+          "required": false
+        },
+        "onBack": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
+        },
+        "onContinue": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
         }
       }
     }

@@ -24,7 +24,7 @@ export const Colors: Story = {
                   <div className="size-40 rounded-8 ring-1 ring-inset ring-border-subtle" style={{ background: `var(${c.css})` }} />
                   <div>
                     <div className="type-label-3-semibold">{k}</div>
-                    <code className="type-body-4 text-text-tertiary">{c.css}</code>
+                    <code className="type-body-4-regular text-text-tertiary">{c.css}</code>
                   </div>
                 </div>
               ))}
@@ -40,7 +40,7 @@ export const Typography: Story = {
     <table className="border-separate [border-spacing:24px_8px]"><tbody>
       {typeStyles.map((t) => (
         <tr key={t.className}>
-          <td><code className="type-body-4 text-text-tertiary">{t.className}</code></td>
+          <td><code className="type-body-4-regular text-text-tertiary">{t.className}</code></td>
           <td className={t.className}>{t.figma}</td>
         </tr>
       ))}
@@ -54,7 +54,7 @@ export const SpacingAndRadius: Story = {
       <div className="flex flex-col gap-4">
         {tokens.spacing.slice(0, 14).map((s) => (
           <div key={s} className="flex items-center gap-12">
-            <code className="type-body-4 w-80">{`p-${s}`}</code>
+            <code className="type-body-4-regular w-80">{`p-${s}`}</code>
             <div className="h-12 bg-surface-action" style={{ width: s }} />
           </div>
         ))}
@@ -63,7 +63,7 @@ export const SpacingAndRadius: Story = {
         {tokens.radius.filter((r) => r === "full" || (r as number) <= 32).map((r) => (
           <div key={r} className="flex flex-col items-center gap-4">
             <div className="size-56 bg-surface-info ring-1 ring-inset ring-border-info" style={{ borderRadius: `var(--radius-${r})` }} />
-            <code className="type-body-4">{`rounded-${r}`}</code>
+            <code className="type-body-4-regular">{`rounded-${r}`}</code>
           </div>
         ))}
       </div>

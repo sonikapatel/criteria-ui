@@ -42,7 +42,7 @@ writeFileSync(new URL("../src/styles/tokens.css", import.meta.url), css);
 // Also emit the list of type utilities so index.css and agents share one source.
 const typeUtils = [];
 for (const [name, s] of Object.entries(t.text)) for (const w of s.weights)
-  typeUtils.push({ className: `type-${slug(name)}${w === "Regular" ? "" : "-" + slug(w)}`, figma: `${name.split("-")[0]}/${name}/${w}`, size: s.size, weight: weight[w], token: slug(name) });
+  typeUtils.push({ className: `type-${slug(name)}-${slug(w)}`, figma: `${name.split("-")[0]}/${name}/${w}`, size: s.size, weight: weight[w], token: slug(name) });
 writeFileSync(new URL("../src/styles/type-utilities.css", import.meta.url),
   "/* GENERATED: one utility per Figma text style. */\n" +
   typeUtils.map((u) => `/* ${u.figma} */\n@utility ${u.className} {\n  font-family: var(--font-family-sans);\n  font-size: var(--type-${u.token}-size);\n  line-height: var(--type-${u.token}-line-height);\n  font-weight: ${u.weight};\n  letter-spacing: ${t.letterSpacing};\n}`).join("\n") + "\n");

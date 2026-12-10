@@ -1,6 +1,6 @@
 [
   {
-    "className": "type-title-1",
+    "className": "type-title-1-regular",
     "figma": "Title/Title-1/Regular",
     "size": 72,
     "weight": 400,
@@ -21,7 +21,7 @@
     "token": "title-1"
   },
   {
-    "className": "type-title-2",
+    "className": "type-title-2-regular",
     "figma": "Title/Title-2/Regular",
     "size": 64,
     "weight": 400,
@@ -42,7 +42,7 @@
     "token": "title-2"
   },
   {
-    "className": "type-title-3",
+    "className": "type-title-3-regular",
     "figma": "Title/Title-3/Regular",
     "size": 56,
     "weight": 400,
@@ -105,7 +105,7 @@
     "token": "heading-3"
   },
   {
-    "className": "type-body-1",
+    "className": "type-body-1-regular",
     "figma": "Body/Body-1/Regular",
     "size": 18,
     "weight": 400,
@@ -119,7 +119,7 @@
     "token": "body-1"
   },
   {
-    "className": "type-body-2",
+    "className": "type-body-2-regular",
     "figma": "Body/Body-2/Regular",
     "size": 16,
     "weight": 400,
@@ -133,7 +133,7 @@
     "token": "body-2"
   },
   {
-    "className": "type-body-3",
+    "className": "type-body-3-regular",
     "figma": "Body/Body-3/Regular",
     "size": 14,
     "weight": 400,
@@ -147,7 +147,7 @@
     "token": "body-3"
   },
   {
-    "className": "type-body-4",
+    "className": "type-body-4-regular",
     "figma": "Body/Body-4/Regular",
     "size": 12,
     "weight": 400,
@@ -161,7 +161,7 @@
     "token": "body-4"
   },
   {
-    "className": "type-label-1",
+    "className": "type-label-1-regular",
     "figma": "Label/Label-1/Regular",
     "size": 16,
     "weight": 400,
@@ -189,7 +189,7 @@
     "token": "label-1"
   },
   {
-    "className": "type-label-2",
+    "className": "type-label-2-regular",
     "figma": "Label/Label-2/Regular",
     "size": 14,
     "weight": 400,
@@ -217,7 +217,7 @@
     "token": "label-2"
   },
   {
-    "className": "type-label-3",
+    "className": "type-label-3-regular",
     "figma": "Label/Label-3/Regular",
     "size": 12,
     "weight": 400,
