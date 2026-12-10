@@ -35,6 +35,61 @@
       }
     },
     {
+      "name": "AreaChart",
+      "import": "import { AreaChart } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "50:459",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=50-459"
+      },
+      "storybook": "Charts/Area Chart",
+      "summary": "Single-series area chart with an optional highlighted point and Chart Tooltip.",
+      "variants": [],
+      "do": [
+        "Show the tooltip only on the selected point",
+        "Wrap in Chart Card"
+      ],
+      "dont": [
+        "Plot more than one series; use Line Chart"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-12",
+        "Area: Chart/area-fill, Line: Chart/series-soft",
+        "Point: Chart/series-1"
+      ],
+      "props": {
+        "data": {
+          "type": "number[]",
+          "required": false,
+          "description": "One value per point, oldest first. Single series only."
+        },
+        "xLabels": {
+          "type": "string[]",
+          "required": false,
+          "description": "Figma `X label 1–4`, spread evenly under the plot."
+        },
+        "selectedIndex": {
+          "type": "number",
+          "required": false,
+          "description": "Figma `Show data point`: index of the highlighted point."
+        },
+        "tooltip": {
+          "type": "ChartTooltipProps",
+          "required": false,
+          "description": "Figma `Show tooltip`: Chart Tooltip content for the highlighted point."
+        },
+        "yDomain": {
+          "type": "[number, number]",
+          "required": false,
+          "description": "Value range of the plot. Defaults to 0 up to the largest value plus headroom."
+        },
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Accessible summary of what the chart shows."
+        }
+      }
+    },
+    {
       "name": "Badge",
       "import": "import { Badge } from \"@criteria/ui\";",
       "figma": {
@@ -441,6 +496,63 @@
       "props": {}
     },
     {
+      "name": "FocusCard",
+      "import": "import { FocusCard } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "42:382",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=42-382"
+      },
+      "storybook": "Home/Focus Card",
+      "summary": "Current coaching focus with a primary call to action. Pairs with Mantra Card (8 + 4 columns).",
+      "variants": [],
+      "do": [
+        "Keep the body to a few sentences"
+      ],
+      "dont": [
+        "Show more than one Focus Card per page"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-16",
+        "Padding: spacing-24",
+        "Radius: radius-16",
+        "Fill: Surface/page, Stroke: Border/subtle"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`."
+        },
+        "body": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Body`. A few sentences."
+        },
+        "icon": {
+          "type": "string",
+          "required": false
+        },
+        "showAction": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show action`. Defaults to true when `actionLabel` is set."
+        },
+        "actionLabel": {
+          "type": "string",
+          "required": false
+        },
+        "onAction": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
+        },
+        "onMenu": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false,
+          "description": "Figma `Show menu`. Shown when `onMenu` is set."
+        }
+      }
+    },
+    {
       "name": "GoalTile",
       "import": "import { GoalTile } from \"@criteria/ui\";",
       "figma": {
@@ -794,6 +906,106 @@
           "type": "{ icon: string; label: string; }[]",
           "required": false,
           "description": "Up to three Icon Label Items."
+        }
+      }
+    },
+    {
+      "name": "LineChart",
+      "import": "import { LineChart } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "50:434",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=50-434"
+      },
+      "storybook": "Charts/Line Chart",
+      "summary": "Multi-series line chart (up to 3 series). Plot scales with width; colors from Chart/series-1…3.",
+      "variants": [],
+      "do": [
+        "Hide unused series and their legend items",
+        "Wrap in Chart Card"
+      ],
+      "dont": [
+        "Show more than three series",
+        "Recolor series outside Chart/* tokens"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-12",
+        "Series: Chart/series-1, 2, 3",
+        "Gridline: Chart/gridline, Axis: Chart/axis"
+      ],
+      "props": {
+        "series": {
+          "type": "LineChartSeries[]",
+          "required": false,
+          "description": "Up to three series (Figma `Series 1–3 label`, `Show series 2/3`). Colors come from Chart/series-1…3."
+        },
+        "xLabels": {
+          "type": "string[]",
+          "required": false,
+          "description": "Figma `X label 1–4`, spread evenly under the plot."
+        },
+        "showLegend": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show legend`."
+        },
+        "yDomain": {
+          "type": "[number, number]",
+          "required": false,
+          "description": "Value range of the plot. Defaults to 0 up to the largest value plus headroom."
+        },
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Accessible summary of what the chart shows."
+        }
+      }
+    },
+    {
+      "name": "MantraCard",
+      "import": "import { MantraCard } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "42:400",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=42-400"
+      },
+      "storybook": "Home/Mantra Card",
+      "summary": "Rotating daily mantra; pairs with Focus Card (8 + 4 columns).",
+      "variants": [],
+      "do": [
+        "Keep mantras to one or two lines"
+      ],
+      "dont": [
+        "Add actions to the card"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-16",
+        "Padding: spacing-24",
+        "Radius: radius-16",
+        "Fill: Surface/page, Stroke: Border/subtle"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`."
+        },
+        "mantra": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Mantra`. One or two lines."
+        },
+        "showPager": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show pager`."
+        },
+        "page": {
+          "type": "number",
+          "required": false,
+          "description": "Current mantra in the pager, starting at 1."
+        },
+        "pageCount": {
+          "type": "number",
+          "required": false
         }
       }
     },
@@ -1294,6 +1506,75 @@
       }
     },
     {
+      "name": "PersonStatusCard",
+      "import": "import { PersonStatusCard } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "50:514",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=50-514"
+      },
+      "storybook": "Cards/Person Status Card",
+      "summary": "Team member engagement summary with a trend sparkline. 384 wide = 4 grid columns.",
+      "variants": [
+        {
+          "figma": "Status=On track",
+          "use": "Status title in Text/success, Sparkline Up."
+        },
+        {
+          "figma": "Status=Not achieving",
+          "use": "Status title reads Not achieving, Sparkline Down."
+        }
+      ],
+      "do": [
+        "Use three across on the grid"
+      ],
+      "dont": [
+        "Show sensitive check-in details in the description"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-12",
+        "Padding: spacing-24",
+        "Radius: radius-16",
+        "Fill: Surface/page, Stroke: Border/subtle"
+      ],
+      "props": {
+        "initials": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Initials`."
+        },
+        "name": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Name`, e.g. \"Jordan Lee | VP of Engineering\"."
+        },
+        "status": {
+          "type": "\"on-track\" | \"not-achieving\"",
+          "required": false,
+          "description": "Figma `Status`. On track = success, Not achieving = error; also sets the sparkline direction."
+        },
+        "description": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Description`. No sensitive check-in details."
+        },
+        "trendData": {
+          "type": "number[]",
+          "required": false,
+          "description": "Sparkline values, oldest first."
+        },
+        "duration": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Duration`, e.g. \"10 WEEKS\"."
+        },
+        "sentiment": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Sentiment`, e.g. \"SENTIMENT 4.6 / 5\"."
+        }
+      }
+    },
+    {
       "name": "ProgressRing",
       "import": "import { ProgressRing } from \"@criteria/ui\";",
       "figma": {
@@ -1334,6 +1615,132 @@
           "type": "string",
           "required": false,
           "description": "Label text. Defaults to \"<progress>% complete\"."
+        }
+      }
+    },
+    {
+      "name": "ProjectCard",
+      "import": "import { ProjectCard } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:761",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-761"
+      },
+      "storybook": "Board/Project Card",
+      "summary": "Completed project in Career History, with a sign-off Tag. The yellow fill is a brand accent, not a warning.",
+      "variants": [],
+      "do": [
+        "Keep the Surface/warning fill for all project cards"
+      ],
+      "dont": [
+        "Read the yellow as a warning state"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-8",
+        "Padding: spacing-16",
+        "Radius: radius-16",
+        "Fill: Surface/warning"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`."
+        },
+        "links": {
+          "type": "ProjectCardLink[]",
+          "required": false,
+          "description": "Figma `Link 1`, `Link 2` (and `Show link 2`), as a list."
+        },
+        "signOff": {
+          "type": "string",
+          "required": false,
+          "description": "Sign-off Tag text, e.g. \"S/O Aiyu Chen\"."
+        },
+        "showThumbnail": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show thumbnail`."
+        },
+        "thumbnail": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Thumbnail content (80px tall). Defaults to an empty page-colored box."
+        }
+      }
+    },
+    {
+      "name": "PromoBanner",
+      "import": "import { PromoBanner } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "42:456",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=42-456"
+      },
+      "storybook": "Marketing/Promo Banner",
+      "summary": "Feature promotion banner. Employee shows a single Learn more; Manager shows Book demo plus Learn more.",
+      "variants": [
+        {
+          "figma": "Audience=Employee",
+          "use": "One Secondary Button (Learn more)."
+        },
+        {
+          "figma": "Audience=Manager",
+          "use": "Book demo + Learn more."
+        }
+      ],
+      "do": [
+        "Open Learn More Modal from Learn more",
+        "Show one banner per page at most"
+      ],
+      "dont": [
+        "Use for system alerts or errors"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-32",
+        "Padding: spacing-32",
+        "Radius: radius-16",
+        "Fill: Surface/info"
+      ],
+      "props": {
+        "audience": {
+          "type": "\"employee\" | \"manager\"",
+          "required": false,
+          "description": "Figma `Audience`. Employee shows Learn more; Manager shows Book demo plus Learn more."
+        },
+        "overline": {
+          "type": "string",
+          "required": false
+        },
+        "badgeLabel": {
+          "type": "string",
+          "required": false
+        },
+        "title": {
+          "type": "string",
+          "required": false
+        },
+        "body": {
+          "type": "string",
+          "required": false
+        },
+        "onLearnMore": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false,
+          "description": "Opens Learn More Modal."
+        },
+        "onBookDemo": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false,
+          "description": "Manager only."
+        },
+        "showIllustration": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show illustration`."
+        },
+        "illustration": {
+          "type": "ReactNode",
+          "required": false,
+          "description": "Illustration content (240×180). Defaults to a placeholder."
         }
       }
     },
@@ -1424,6 +1831,54 @@
           "type": "string",
           "required": false,
           "description": "Accessible name for the role icon, e.g. \"Manager\"."
+        }
+      }
+    },
+    {
+      "name": "RecipientSummary",
+      "import": "import { RecipientSummary } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:720",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-720"
+      },
+      "storybook": "Onboarding/Recipient Summary",
+      "summary": "Selected-recipient total with a progress ring.",
+      "variants": [],
+      "do": [
+        "Update the count live as selection changes"
+      ],
+      "dont": [
+        "Use outside the recipient step"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-16",
+        "Padding: spacing-16",
+        "Radius: radius-12",
+        "Fill: Surface/info"
+      ],
+      "props": {
+        "count": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Count`, e.g. \"13 Employees will receive weekly check-ins\". Update it live."
+        },
+        "detail": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Detail`, e.g. \"24% of users\"."
+        },
+        "progress": {
+          "type": "number",
+          "required": false,
+          "description": "Ring fill, 0–100."
+        },
+        "actionLabel": {
+          "type": "string",
+          "required": false
+        },
+        "onAction": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
         }
       }
     },
@@ -1760,6 +2215,138 @@
           "type": "MouseEventHandler<HTMLButtonElement>",
           "required": false,
           "description": "Opens the picker modal."
+        }
+      }
+    },
+    {
+      "name": "SetupStatusPanel",
+      "import": "import { SetupStatusPanel } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "32:245",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=32-245"
+      },
+      "storybook": "Onboarding/Setup Status Panel",
+      "summary": "Right-rail setup summary, 4 grid columns (384). Ready=No keeps Launch disabled until all steps are complete.",
+      "variants": [
+        {
+          "figma": "Ready=No",
+          "use": "Launch button Disabled; Warning Icon Box."
+        },
+        {
+          "figma": "Ready=Yes",
+          "use": "Launch button enabled."
+        }
+      ],
+      "do": [
+        "Pair with Setup Accordions on the left",
+        "Use — for steps not yet set"
+      ],
+      "dont": [
+        "Enable Launch before every step is complete"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-16",
+        "Padding: spacing-16",
+        "Radius: radius-16",
+        "Fill: Surface/page, Stroke: Border/subtle"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false
+        },
+        "progress": {
+          "type": "number",
+          "required": false,
+          "description": "Completion, 0–100."
+        },
+        "steps": {
+          "type": "SetupStep[]",
+          "required": false
+        },
+        "ready": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Ready`. Launch stays disabled until every step is complete. Defaults to true when every step has a value."
+        },
+        "launchLabel": {
+          "type": "string",
+          "required": false
+        },
+        "onLaunch": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
+        }
+      }
+    },
+    {
+      "name": "SideNavigation",
+      "import": "import { SideNavigation } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "28:171",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=28-171"
+      },
+      "storybook": "Navigation/Side Navigation",
+      "summary": "App side navigation on Surface/inverse. Expanded is 224px with logo, product name, collapse control and labeled items; Collapsed is 64px icons only and is the default in the 1728 screens.",
+      "variants": [
+        {
+          "figma": "Mode=Expanded",
+          "use": "224px wide. Shows Header (logo, product name, collapse) and labeled Nav Items."
+        },
+        {
+          "figma": "Mode=Collapsed",
+          "use": "64px rail. Icon-only Nav Items; padding spacing-12 horizontally."
+        }
+      ],
+      "do": [
+        "Let the height fill the viewport",
+        "Keep the item order consistent across screens",
+        "Use the matching Nav Item Mode for the nav Mode"
+      ],
+      "dont": [
+        "Add items that are not top-level destinations",
+        "Nest secondary navigation inside the rail"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-32",
+        "Padding: spacing-24 top, spacing-8 bottom, spacing-16 sides (spacing-12 Collapsed)",
+        "Fill: Surface/inverse",
+        "Width: 224 (Expanded) / 64 (Collapsed), height 1117 default"
+      ],
+      "props": {
+        "mode": {
+          "type": "\"expanded\" | \"collapsed\"",
+          "required": false,
+          "description": "Figma `Mode`. Expanded is 224px with logo, product name and labels; Collapsed is 64px icons only."
+        },
+        "onModeChange": {
+          "type": "((mode: \"expanded\" | \"collapsed\") => void)",
+          "required": false,
+          "description": "Called by the collapse/expand control. Without it, no control is shown."
+        },
+        "productName": {
+          "type": "string",
+          "required": false,
+          "description": "Product name next to the logo (Expanded only)."
+        },
+        "logoMark": {
+          "type": "string",
+          "required": false,
+          "description": "One or two letters in the logo square."
+        },
+        "items": {
+          "type": "SideNavigationItem[]",
+          "required": false,
+          "description": "Top-level destinations, in a consistent order."
+        },
+        "value": {
+          "type": "string",
+          "required": false,
+          "description": "The selected item's value."
+        },
+        "onValueChange": {
+          "type": "((value: string) => void)",
+          "required": false
         }
       }
     },
