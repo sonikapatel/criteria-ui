@@ -11,5 +11,5 @@ export default {
   example: figma.code`<IconLabelItem icon="${icon}" label="${label}" />`,
   imports: ['import { IconLabelItem } from "@criteria/ui"'],
   id: "icon-label-item",
-  metadata: { nestable: true },
+  metadata: { nestable: true, props: { icon, label } },
 };

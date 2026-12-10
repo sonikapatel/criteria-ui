@@ -270,6 +270,78 @@
       }
     },
     {
+      "name": "ChatComposer",
+      "import": "import { ChatComposer } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "29:77",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=29-77"
+      },
+      "storybook": "Chat/Chat Composer",
+      "summary": "Message input pinned below the conversation. Default and Focus show the placeholder with a disabled Send; Typing enables Send; Disabled after the check-in closes.",
+      "variants": [
+        {
+          "figma": "State=Default",
+          "use": "Stroke: Border/secondary. Placeholder: Text/tertiary. Send disabled."
+        },
+        {
+          "figma": "State=Focus",
+          "use": "Stroke: Border/focus. Send disabled."
+        },
+        {
+          "figma": "State=Typing",
+          "use": "Stroke: Border/focus. Text: Text/primary. Send enabled."
+        },
+        {
+          "figma": "State=Disabled",
+          "use": "Fill: Surface/primary, stroke: Border/disabled, text: Text/disabled."
+        }
+      ],
+      "do": [
+        "Pin to the bottom of the chat column",
+        "Enable Send only when there is text"
+      ],
+      "dont": [
+        "Use as a general form field; use Search Field or a text input",
+        "Hide Send in any state"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-12",
+        "Padding: spacing-8 (v) × spacing-16 / spacing-8 (h)",
+        "Radius: radius-full",
+        "Stroke: Border/secondary → Border/focus, Stroke/stroke-thin"
+      ],
+      "props": {
+        "placeholder": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Text` (the placeholder)."
+        },
+        "value": {
+          "type": "string",
+          "required": false,
+          "description": "Controlled text."
+        },
+        "defaultValue": {
+          "type": "string",
+          "required": false
+        },
+        "onValueChange": {
+          "type": "((value: string) => void)",
+          "required": false
+        },
+        "onSend": {
+          "type": "((text: string) => void)",
+          "required": false,
+          "description": "Called with the trimmed text when Send is pressed or Enter is typed. The field then clears (uncontrolled)."
+        },
+        "disabled": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `State=Disabled`: after the check-in closes. Focus and Typing are browser states."
+        }
+      }
+    },
+    {
       "name": "ChatMessage",
       "import": "import { ChatMessage } from \"@criteria/ui\";",
       "figma": {
@@ -369,6 +441,65 @@
       "props": {}
     },
     {
+      "name": "GoalTile",
+      "import": "import { GoalTile } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "30:99",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=30-99"
+      },
+      "storybook": "Goals/Goal Tile",
+      "summary": "Goal entry in Goals Tracking. Swap the nested Status Label variant. Selected shows a Border/action outline while its details are open.",
+      "variants": [
+        {
+          "figma": "State=Default",
+          "use": "Fill: Surface/primary."
+        },
+        {
+          "figma": "State=Hover",
+          "use": "Fill: Surface/secondary."
+        },
+        {
+          "figma": "State=Selected",
+          "use": "Fill: Surface/page, stroke: Border/action."
+        }
+      ],
+      "do": [
+        "Use three across inside Goals Tracking Card",
+        "Select only one tile at a time"
+      ],
+      "dont": [
+        "Write long goal names; keep to one line"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-16",
+        "Padding: spacing-24",
+        "Radius: radius-8",
+        "Selected stroke: Border/action"
+      ],
+      "props": {
+        "goal": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Goal`. Keep to one line."
+        },
+        "date": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Date`, e.g. \"Week of 11/1\"."
+        },
+        "status": {
+          "type": "Status",
+          "required": false,
+          "description": "The nested Status Label variant."
+        },
+        "selected": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `State=Selected`: shows a Border/action outline while its details are open. Hover is a browser state."
+        }
+      }
+    },
+    {
       "name": "GreetingHeader",
       "import": "import { GreetingHeader } from \"@criteria/ui\";",
       "figma": {
@@ -465,7 +596,7 @@
           "description": "Figma `Size`. Square size in px."
         },
         "color": {
-          "type": "\"disabled\" | \"success\" | \"warning\" | \"error\" | \"primary\" | \"secondary\" | \"inherit\" | \"tertiary\" | \"action\" | \"on-action\" | \"on-inverse\" | \"on-inverse-subtle\"",
+          "type": "\"disabled\" | \"success\" | \"warning\" | \"error\" | \"primary\" | \"secondary\" | \"action\" | \"inherit\" | \"tertiary\" | \"on-action\" | \"on-inverse\" | \"on-inverse-subtle\"",
           "required": false,
           "description": "Icon/* color token. Default `primary` (as in Figma); use `inherit` inside components that set the color."
         },
@@ -632,6 +763,41 @@
       }
     },
     {
+      "name": "InfoPanel",
+      "import": "import { InfoPanel } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "31:106",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=31-106"
+      },
+      "storybook": "Onboarding/Info Panel",
+      "summary": "Explainer block inside an expanded setup step: an intro sentence plus three Icon Label Items.",
+      "variants": [],
+      "do": [
+        "Use inside Setup Accordion (Expanded)"
+      ],
+      "dont": [
+        "Add more than three items"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-12",
+        "Padding: spacing-16",
+        "Radius: radius-12",
+        "Fill: Surface/primary"
+      ],
+      "props": {
+        "intro": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Intro`."
+        },
+        "items": {
+          "type": "{ icon: string; label: string; }[]",
+          "required": false,
+          "description": "Up to three Icon Label Items."
+        }
+      }
+    },
+    {
       "name": "MetricTile",
       "import": "import { MetricTile } from \"@criteria/ui\";",
       "figma": {
@@ -775,6 +941,54 @@
         "children": {
           "type": "ReactNode",
           "required": false
+        }
+      }
+    },
+    {
+      "name": "NoticeBar",
+      "import": "import { NoticeBar } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "29:87",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=29-87"
+      },
+      "storybook": "Chat/Notice Bar",
+      "summary": "Privacy context under the chat title that tells the person who will see this check-in.",
+      "variants": [
+        {
+          "figma": "Privacy=Shared",
+          "use": "Info Badge (\"Shared with …\") and a review-before-sending line."
+        },
+        {
+          "figma": "Privacy=Private",
+          "use": "Neutral Badge (\"Private\")."
+        }
+      ],
+      "do": [
+        "Always show under Chat Header",
+        "Name the person who will see the summary"
+      ],
+      "dont": [
+        "Use as a generic alert or banner"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-12",
+        "Description: Text/secondary"
+      ],
+      "props": {
+        "privacy": {
+          "type": "\"shared\" | \"private\"",
+          "required": false,
+          "description": "Figma `Privacy`: Shared uses an Info badge, Private a Neutral one."
+        },
+        "badgeLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Badge text. Defaults to \"Shared with Sam\" / \"Private\". Name the person who will see the summary."
+        },
+        "description": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Description`."
         }
       }
     },
@@ -996,6 +1210,90 @@
       }
     },
     {
+      "name": "Pagination",
+      "import": "import { Pagination } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:679",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-679"
+      },
+      "storybook": "Tables/Pagination",
+      "summary": "Table pagination with page buttons and a summary.",
+      "variants": [],
+      "do": [
+        "Mark the current page as Primary"
+      ],
+      "dont": [
+        "Show pagination for a single page"
+      ],
+      "tokens": [
+        "Pages gap: spacing-8",
+        "Meta: Text/secondary"
+      ],
+      "props": {
+        "page": {
+          "type": "number",
+          "required": false,
+          "description": "Current page, starting at 1."
+        },
+        "pageCount": {
+          "type": "number",
+          "required": false,
+          "description": "Total pages. Don't render pagination for a single page."
+        },
+        "onPageChange": {
+          "type": "((page: number) => void)",
+          "required": false
+        },
+        "meta": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Meta`. Defaults to \"Page X of N\"."
+        }
+      }
+    },
+    {
+      "name": "PersonHeader",
+      "import": "import { PersonHeader } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:559",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-559"
+      },
+      "storybook": "Reports/Person Header",
+      "summary": "Report header showing name, role, promotion note and Status Label.",
+      "variants": [],
+      "do": [
+        "Use at the top of a person's report page"
+      ],
+      "dont": [
+        "Use for the signed-in user's own greeting; use Greeting Header"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-4"
+      ],
+      "props": {
+        "name": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Name`."
+        },
+        "role": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Role`."
+        },
+        "detail": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Detail`, e.g. a promotion note."
+        },
+        "status": {
+          "type": "Status",
+          "required": false,
+          "description": "The nested Status Label variant."
+        }
+      }
+    },
+    {
       "name": "ProgressRing",
       "import": "import { ProgressRing } from \"@criteria/ui\";",
       "figma": {
@@ -1130,6 +1428,64 @@
       }
     },
     {
+      "name": "ScoreScale",
+      "import": "import { ScoreScale } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "72:664",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=72-664"
+      },
+      "storybook": "Check-ins/Score Scale",
+      "summary": "Lets someone adjust a 1–5 check-in score Bo suggested. Built from Tab components. Use one per score inside Score Adjust Card.",
+      "variants": [
+        {
+          "figma": "Selected=1 … 5",
+          "use": "The matching Tab is Active."
+        }
+      ],
+      "do": [
+        "Show what Bo suggested in the hint",
+        "Use one scale per score"
+      ],
+      "dont": [
+        "Use for more or fewer than 5 options"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-8",
+        "Track: Surface/primary, radius-8, padding spacing-8",
+        "Active Tab: Surface/raised, Elevation/shadow-1"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Label`, e.g. \"Mood\"."
+        },
+        "showHint": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show hint`. Defaults to true when `hint` is set."
+        },
+        "hint": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Hint`: what Bo suggested, e.g. \"Bo suggested 4 · unchanged\"."
+        },
+        "value": {
+          "type": "number",
+          "required": false,
+          "description": "Figma `Selected`: 1–5 (controlled)."
+        },
+        "defaultValue": {
+          "type": "number",
+          "required": false
+        },
+        "onValueChange": {
+          "type": "((value: number) => void)",
+          "required": false
+        }
+      }
+    },
+    {
       "name": "SearchField",
       "import": "import { SearchField } from \"@criteria/ui\";",
       "figma": {
@@ -1246,6 +1602,121 @@
           "type": "ReactNode",
           "required": false,
           "description": "Figma `Show content slot`: charts or custom content go in `children`."
+        }
+      }
+    },
+    {
+      "name": "SectionHeader",
+      "import": "import { SectionHeader } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:558",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-558"
+      },
+      "storybook": "Layout/Section Header",
+      "summary": "Card or section heading with an optional tag, meta text, Ghost action or Tab Bar on the right.",
+      "variants": [
+        {
+          "figma": "Size=Small",
+          "use": "Inside cards."
+        },
+        {
+          "figma": "Size=Large",
+          "use": "Page sections."
+        }
+      ],
+      "do": [
+        "Show only one right-side element at a time"
+      ],
+      "dont": [
+        "Use for page titles; use Page Header"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-16",
+        "Left/Right gap: spacing-12"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`."
+        },
+        "size": {
+          "type": "\"large\" | \"small\"",
+          "required": false,
+          "description": "Figma `Size`: Small = H3 (heading-3), Large = H2 (heading-2)."
+        },
+        "showTag": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show tag`. Defaults to true when `tagLabel` is set."
+        },
+        "tagLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Info Tag text, e.g. \"Powered by AI\"."
+        },
+        "showMeta": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show meta`. Defaults to true when `meta` is set."
+        },
+        "meta": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Meta`."
+        },
+        "showAction": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show action`. Defaults to true when `actionLabel` is set. Ghost md Button."
+        },
+        "actionLabel": {
+          "type": "string",
+          "required": false
+        },
+        "onAction": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
+        },
+        "tabs": {
+          "type": "TabBarProps",
+          "required": false,
+          "description": "Figma `Show tabs`: pass Tab Bar props to show one on the right."
+        }
+      }
+    },
+    {
+      "name": "SelectionPanel",
+      "import": "import { SelectionPanel } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:747",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-747"
+      },
+      "storybook": "Settings/Selection Panel",
+      "summary": "Read-only group of selected items shown as Neutral Tags. Changes are made through the Setting Row picker.",
+      "variants": [],
+      "do": [
+        "Pair with the Setting Row that edits it"
+      ],
+      "dont": [
+        "Make tags removable here"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-12",
+        "Padding: spacing-16",
+        "Radius: radius-12",
+        "Fill: Surface/secondary"
+      ],
+      "props": {
+        "heading": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Heading`, e.g. \"Managers\"."
+        },
+        "items": {
+          "type": "string[]",
+          "required": false,
+          "description": "Selected items as Neutral Tags. Figma `Show tag 3/4` = list length."
         }
       }
     },
@@ -1485,6 +1956,98 @@
       }
     },
     {
+      "name": "SummaryCard",
+      "import": "import { SummaryCard } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "29:181",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=29-181"
+      },
+      "storybook": "Chat/Summary Card",
+      "summary": "Manager-facing summary the employee reviews in chat. Pending shows Send / Edit / Keep private as Pill buttons; Sent and Private confirm the outcome.",
+      "variants": [
+        {
+          "figma": "Status=Pending",
+          "use": "Info badge, actions visible."
+        },
+        {
+          "figma": "Status=Sent",
+          "use": "Success badge, confirms delivery."
+        },
+        {
+          "figma": "Status=Private",
+          "use": "Neutral badge, confirms the summary was kept private."
+        }
+      ],
+      "do": [
+        "Show actions only in Pending",
+        "Keep summary points to 2–4 bullets"
+      ],
+      "dont": [
+        "Include the full conversation",
+        "Use Rounded buttons inside chat"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-12",
+        "Padding: spacing-16",
+        "Radius: radius-16",
+        "Fill: Surface/page, Stroke: Border/subtle, Stroke/stroke-thin"
+      ],
+      "props": {
+        "status": {
+          "type": "Status",
+          "required": false,
+          "description": "Figma `Status`. Pending shows the actions; Sent and Private confirm the outcome."
+        },
+        "recipient": {
+          "type": "string",
+          "required": false,
+          "description": "The manager's first name, used in the default texts (\"Summary for Sam\", \"Send to Sam\")."
+        },
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`. Defaults to \"Summary for <recipient>\"."
+        },
+        "summaryPoints": {
+          "type": "string[]",
+          "required": false,
+          "description": "Figma `Summary points`, as a list. Keep to 2–4."
+        },
+        "showActions": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show actions`. Defaults to true only when Pending."
+        },
+        "statusLabel": {
+          "type": "string",
+          "required": false,
+          "description": "Badge text. Defaults per status."
+        },
+        "meta": {
+          "type": "string",
+          "required": false,
+          "description": "Text next to the badge. Defaults per status."
+        },
+        "footnote": {
+          "type": "string",
+          "required": false,
+          "description": "Small text at the bottom. Defaults per status."
+        },
+        "onSend": {
+          "type": "(() => void)",
+          "required": false
+        },
+        "onEdit": {
+          "type": "(() => void)",
+          "required": false
+        },
+        "onKeepPrivate": {
+          "type": "(() => void)",
+          "required": false
+        }
+      }
+    },
+    {
       "name": "Tab",
       "import": "import { Tab } from \"@criteria/ui\";",
       "figma": {
@@ -1713,6 +2276,34 @@
       }
     },
     {
+      "name": "ThreadDivider",
+      "import": "import { ThreadDivider } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:621",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-621"
+      },
+      "storybook": "Chat/Thread Divider",
+      "summary": "Separates topics inside a chat thread.",
+      "variants": [],
+      "do": [
+        "Use between topics or days in a thread"
+      ],
+      "dont": [
+        "Use between every message"
+      ],
+      "tokens": [
+        "Layout: Horizontal, item spacing: spacing-12",
+        "Rule: Border/subtle"
+      ],
+      "props": {
+        "label": {
+          "type": "string",
+          "required": false,
+          "description": "Neutral badge text, e.g. \"About you\" or a day."
+        }
+      }
+    },
+    {
       "name": "ThreadNote",
       "import": "import { ThreadNote } from \"@criteria/ui\";",
       "figma": {
@@ -1796,6 +2387,63 @@
         "onContinue": {
           "type": "MouseEventHandler<HTMLButtonElement>",
           "required": false
+        }
+      }
+    },
+    {
+      "name": "WizardHeader",
+      "import": "import { WizardHeader } from \"@criteria/ui\";",
+      "figma": {
+        "nodeId": "52:710",
+        "url": "https://www.figma.com/design/uKAEbgZB4J49d3jKedh4T0/Check-Ins-New?node-id=52-710"
+      },
+      "storybook": "Onboarding/Wizard Header",
+      "summary": "Full-width header for setup wizards.",
+      "variants": [],
+      "do": [
+        "Update Step Progress per step"
+      ],
+      "dont": [
+        "Remove the close control"
+      ],
+      "tokens": [
+        "Layout: Vertical, item spacing: spacing-16",
+        "Fill: Surface/page, Bottom stroke: Border/subtle"
+      ],
+      "props": {
+        "title": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title`."
+        },
+        "subtitle": {
+          "type": "string",
+          "required": false,
+          "description": "Figma `Subtitle`."
+        },
+        "icon": {
+          "type": "string",
+          "required": false,
+          "description": "Icon in the Info Icon Box."
+        },
+        "showClose": {
+          "type": "boolean",
+          "required": false,
+          "description": "Figma `Show close`. Keep the close control."
+        },
+        "onClose": {
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false
+        },
+        "step": {
+          "type": "number",
+          "required": false,
+          "description": "Current step for the Step Progress line."
+        },
+        "totalSteps": {
+          "type": "number",
+          "required": false,
+          "description": "Total steps."
         }
       }
     }

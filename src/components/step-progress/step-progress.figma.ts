@@ -8,5 +8,5 @@ export default {
   example: figma.code`<StepProgress step={${step}} total={4} />`,
   imports: ['import { StepProgress } from "@criteria/ui"'],
   id: "step-progress",
-  metadata: { nestable: true },
+  metadata: { nestable: true, props: { step } },
 };
